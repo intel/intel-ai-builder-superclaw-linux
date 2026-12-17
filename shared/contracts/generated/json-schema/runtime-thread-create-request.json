@@ -1,0 +1,13 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-thread-create-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "title": "RuntimeThreadCreateRequest",
+  "type": "object"
+}

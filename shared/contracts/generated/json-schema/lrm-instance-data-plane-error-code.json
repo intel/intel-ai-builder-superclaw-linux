@@ -1,0 +1,29 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-data-plane-error-code",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "invalid_request",
+    "storage_unavailable",
+    "service_stopping",
+    "internal_error",
+    "credentials_unavailable",
+    "upstream_auth",
+    "upstream_rate_limited",
+    "upstream_model_unavailable",
+    "upstream_timeout",
+    "upstream_rejected",
+    "upstream_unavailable",
+    "upstream_invalid_response",
+    "local_model_busy",
+    "model_not_configured",
+    "auto_route_not_configured",
+    "provider_not_configured",
+    "context_window_unknown",
+    "auto_route_unavailable",
+    "auto_route_failed",
+    "context_length_exceeded",
+    "context_compaction_exhausted"
+  ],
+  "title": "LrmInstanceDataPlaneErrorCode",
+  "type": "string"
+}

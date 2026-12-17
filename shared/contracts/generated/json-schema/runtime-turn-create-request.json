@@ -1,0 +1,78 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-turn-create-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attachments": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "maxLength": 4096,
+            "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10,
+      "type": "array"
+    },
+    "input": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "description": "The message text. It must contain a non-whitespace character unless the turn has `attachments`; with attachments it may be empty.",
+            "type": "string"
+          },
+          "type": {
+            "const": "text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "type": "object"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "model": {
+      "description": "The LRM model alias this turn uses. Choose an `alias` whose `status` is `ready` in `aliases` of `GET /v1/lrm/model-settings`; the same value is reported as `Turn.model.model_id`. A valid alias that is unavailable when the turn runs is still accepted (202) and the turn then fails with the LRM error code (for example `model_not_configured`); `model_unavailable` is the fallback when the native agent supplies no recognized LRM error.",
+      "enum": [
+        "local-model",
+        "cloud-model",
+        "auto"
+      ],
+      "type": "string"
+    },
+    "reasoning_effort": {
+      "description": "Reasoning effort for this turn only. Allowed for `local-model` and `cloud-model` when the value is in that alias's `reasoning_efforts` of `GET /v1/lrm/model-settings`; otherwise, and always with `auto`, 400 `invalid_request`. Omitted: the alias's saved default (`reasoning_effort`), or for `auto` that of the model it routes to.",
+      "enum": [
+        "model_default",
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
+    },
+    "thread_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "input",
+    "model"
+  ],
+  "title": "RuntimeTurnCreateRequest",
+  "type": "object"
+}

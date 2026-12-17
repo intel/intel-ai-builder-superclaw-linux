@@ -1,0 +1,89 @@
+{
+  "$id": "urn:superclaw:contracts:context-window",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alias": {
+      "enum": [
+        "auto",
+        "cloud-model",
+        "local-model"
+      ],
+      "type": "string"
+    },
+    "context": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "output_reserve": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "physical_model": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "safety": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "slots": {
+      "additionalProperties": false,
+      "properties": {
+        "kv_unified": {
+          "type": "boolean"
+        },
+        "parallel": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "parallel",
+        "kv_unified"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "enum": [
+        "probe",
+        "endpoint",
+        "mock",
+        "override"
+      ],
+      "type": "string"
+    },
+    "tokenizer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "usable": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "alias",
+    "physical_model",
+    "tokenizer",
+    "context",
+    "output_reserve",
+    "safety",
+    "usable",
+    "slots",
+    "source",
+    "version"
+  ],
+  "title": "ContextWindow",
+  "type": "object"
+}

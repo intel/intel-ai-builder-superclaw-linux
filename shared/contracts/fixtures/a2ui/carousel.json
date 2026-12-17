@@ -1,0 +1,11 @@
+[
+  {"version":"1.0","createSurface":{"surfaceId":"carousel-22222222-2222-4222-8222-222222222222","catalogId":"urn:superclaw:a2ui:catalog:v1","components":[
+    {"id":"root","component":"Column","children":["title","carousel"]},
+    {"id":"title","component":"Text","text":"Example pictures","variant":"body"},
+    {"id":"carousel","component":"Carousel","children":["slide_0","slide_1"]},
+    {"id":"slide_0","component":"Image","url":"https://example.com/photo.png","description":"Remote photo","fit":"cover"},
+    {"id":"slide_1","component":"Column","children":["image_1","caption_1"]},
+    {"id":"image_1","component":"Image","url":"workspace:images/example.png","description":"Workspace photo","fit":"cover"},
+    {"id":"caption_1","component":"Text","text":"A workspace picture","variant":"caption"}
+  ]}}
+]

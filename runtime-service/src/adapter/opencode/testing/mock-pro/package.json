@@ -1,0 +1,8 @@
+{
+  "name": "superclaw-mock-pro-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": { "zod": "4.1.8", "@opencode-ai/plugin": "1.18.25" }
+}

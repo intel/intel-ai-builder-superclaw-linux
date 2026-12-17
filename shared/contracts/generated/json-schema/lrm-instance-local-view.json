@@ -1,0 +1,86 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-local-view",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_url": {
+      "pattern": "^https?:\\/\\/[^\\s]+$",
+      "type": "string"
+    },
+    "default": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "base_url": {
+              "pattern": "^https?:\\/\\/[^\\s]+$",
+              "type": "string"
+            },
+            "key_status": {
+              "enum": [
+                "not_configured",
+                "configured",
+                "unavailable",
+                "managed_by_deployment"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "base_url",
+            "key_status"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "default_context": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "key_status": {
+      "enum": [
+        "not_configured",
+        "configured",
+        "unavailable",
+        "managed_by_deployment"
+      ],
+      "type": "string"
+    },
+    "managed_by": {
+      "enum": [
+        "deployment",
+        "user"
+      ],
+      "type": "string"
+    },
+    "routing_embedding_status": {
+      "enum": [
+        "available",
+        "unavailable"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "managed_by",
+    "base_url",
+    "key_status",
+    "default_context",
+    "routing_embedding_status",
+    "default"
+  ],
+  "title": "LrmInstanceLocalView",
+  "type": "object"
+}

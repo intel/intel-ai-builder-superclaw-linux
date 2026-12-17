@@ -1,0 +1,15 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-memory-settings",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "title": "RuntimeMemorySettings",
+  "type": "object"
+}

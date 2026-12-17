@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "LimitId": {
+      "enum": [
+        "sse.replay_events",
+        "sse.replay_reasoning_events",
+        "sse.replay_activity_events",
+        "sse.replay_artifact_events",
+        "sse.replay_citation_events",
+        "sse.replay_source_events",
+        "sources.per_reply",
+        "artifacts.per_turn",
+        "external_artifacts.per_turn",
+        "citations.per_text_part",
+        "files.upload_bytes",
+        "api.idempotency_keys",
+        "api.ended_turns_kept",
+        "api.page_limit_default",
+        "api.request_burst",
+        "api.requests_per_second",
+        "startup.give_up_ms",
+        "runtime.step_budget",
+        "runtime.lineage_budget",
+        "permission.ask_timeout_ms",
+        "question.ask_timeout_ms",
+        "engine.call_ms",
+        "lrm.management_wait_ms",
+        "lrm.deadline_margin_ms",
+        "lrm.local_queue_poll_ms",
+        "lrm.local_queue_poll_timeout_ms",
+        "trace.queue_waits_per_turn",
+        "trace.child_messages_read",
+        "engine.abort_ms",
+        "router.mock_stream_read_ms",
+        "turns.attachments_max",
+        "turns.attachment_bytes",
+        "schedules.max",
+        "schedules.completed_kept",
+        "schedules.min_interval_minutes",
+        "schedules.prompt_chars",
+        "schedules.name_chars",
+        "schedules.concurrent_runs",
+        "schedules.queue_wait_seconds",
+        "schedules.run_timeout_seconds",
+        "schedules.failure_disable_count",
+        "schedules.runs_kept",
+        "schedules.context_turns",
+        "schedules.turn_retention_hours",
+        "events.retention_hours",
+        "events.max",
+        "memory.retention_hours",
+        "memory.note_chars",
+        "memory.snapshot_chars",
+        "memory.notes_max",
+        "memory.writes_per_turn",
+        "memory.snapshot_refresh_idle_minutes"
+      ],
+      "id": "LimitId",
+      "type": "string"
+    }
+  },
+  "$id": "urn:superclaw:contracts:limit-table",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": 1,
+      "type": "number"
+    },
+    "limits": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/LimitId"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "requirement",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "measured",
+                    "type": "string"
+                  },
+                  "percentile": {
+                    "const": "p95",
+                    "type": "string"
+                  },
+                  "runs": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "sku": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "sku",
+                  "date",
+                  "percentile",
+                  "runs",
+                  "value"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "placeholder",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "unit": {
+            "enum": [
+              "events",
+              "bytes",
+              "count",
+              "ms",
+              "seconds",
+              "minutes",
+              "hours"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "why": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "value",
+          "unit",
+          "why",
+          "source"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "limits"
+  ],
+  "title": "LimitTable",
+  "type": "object"
+}

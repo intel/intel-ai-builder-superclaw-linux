@@ -1,0 +1,1013 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-history-page",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attachments": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "maxLength": 4096,
+                      "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "created_at": {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+                "type": "string"
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "message_id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "role": {
+                "const": "user",
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "turn_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "message_id",
+              "turn_id",
+              "created_at",
+              "role",
+              "text"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "citations": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "citation_id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "end": {
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991,
+                      "type": "integer"
+                    },
+                    "start": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "artifact_id": {
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                              "type": "string"
+                            },
+                            "kind": {
+                              "const": "artifact",
+                              "type": "string"
+                            },
+                            "path": {
+                              "maxLength": 4096,
+                              "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "artifact_id",
+                            "path"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "const": "file",
+                              "type": "string"
+                            },
+                            "path": {
+                              "maxLength": 4096,
+                              "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "path"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "citation_id",
+                    "start",
+                    "end",
+                    "text",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "created_at": {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+                "type": "string"
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "message_id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "model_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "provider_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "provider_id",
+                      "model_id"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "role": {
+                "const": "assistant",
+                "type": "string"
+              },
+              "sources": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "anyOf": [
+                        {
+                          "maxLength": 2048,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "maxLength": 2048,
+                      "pattern": "^https?:\\/\\/\\S+$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "title"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              },
+              "turn_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "message_id",
+              "turn_id",
+              "created_at",
+              "role",
+              "text",
+              "model"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "a2ui": {
+                "description": "Optional complete immutable display snapshot, identified by surfaceId. Render when present; show output if rendering is unsupported or fails.",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "createSurface": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "catalogId": {
+                          "const": "urn:superclaw:a2ui:catalog:v1",
+                          "type": "string"
+                        },
+                        "components": {
+                          "items": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "component": {
+                                    "const": "Text",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "maxLength": 4000,
+                                    "type": "string"
+                                  },
+                                  "variant": {
+                                    "enum": [
+                                      "caption",
+                                      "body"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "text"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "component": {
+                                    "const": "Image",
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "maxLength": 500,
+                                    "type": "string"
+                                  },
+                                  "fit": {
+                                    "enum": [
+                                      "contain",
+                                      "cover",
+                                      "fill",
+                                      "none",
+                                      "scaleDown"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+                                    "type": "string"
+                                  },
+                                  "variant": {
+                                    "enum": [
+                                      "icon",
+                                      "avatar",
+                                      "smallFeature",
+                                      "mediumFeature",
+                                      "largeFeature",
+                                      "header"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "children": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "component": {
+                                    "const": "Column",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "children"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "child": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  },
+                                  "component": {
+                                    "const": "Card",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "child"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "children": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                      "type": "string"
+                                    },
+                                    "maxItems": 20,
+                                    "minItems": 1,
+                                    "type": "array"
+                                  },
+                                  "component": {
+                                    "const": "Carousel",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "children"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "actions": {
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "fields": {
+                                              "items": {
+                                                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                                "type": "string"
+                                              },
+                                              "maxItems": 0,
+                                              "type": "array"
+                                            },
+                                            "id": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "mode": {
+                                              "const": "local",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "label",
+                                            "mode",
+                                            "fields"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "fields": {
+                                              "items": {
+                                                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                                "type": "string"
+                                              },
+                                              "maxItems": 16,
+                                              "type": "array"
+                                            },
+                                            "id": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "mode": {
+                                              "const": "new_turn",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "label",
+                                            "mode",
+                                            "fields"
+                                          ],
+                                          "type": "object"
+                                        }
+                                      ]
+                                    },
+                                    "maxItems": 4,
+                                    "minItems": 1,
+                                    "type": "array"
+                                  },
+                                  "component": {
+                                    "const": "Form",
+                                    "type": "string"
+                                  },
+                                  "fields": {
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "key": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "kind": {
+                                              "const": "readonly",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "pattern": "^[\\s\\S]{0,4000}$",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label",
+                                            "kind",
+                                            "value"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "key": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "kind": {
+                                              "const": "text",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "pattern": "^[\\s\\S]{0,4000}$",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label",
+                                            "kind",
+                                            "value"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "key": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "kind": {
+                                              "const": "select",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "options": {
+                                              "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                  "label": {
+                                                    "pattern": "^[\\s\\S]{1,120}$",
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "pattern": "^[\\s\\S]{1,120}$",
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "label",
+                                                  "value"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              "maxItems": 32,
+                                              "minItems": 1,
+                                              "type": "array"
+                                            },
+                                            "value": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label",
+                                            "kind",
+                                            "value",
+                                            "options"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "items": {
+                                              "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                  "id": {
+                                                    "pattern": "^[\\s\\S]{1,120}$",
+                                                    "type": "string"
+                                                  },
+                                                  "label": {
+                                                    "pattern": "^[\\s\\S]{1,120}$",
+                                                    "type": "string"
+                                                  },
+                                                  "preview": {
+                                                    "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "id",
+                                                  "label"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              "maxItems": 20,
+                                              "minItems": 1,
+                                              "type": "array"
+                                            },
+                                            "key": {
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                              "type": "string"
+                                            },
+                                            "kind": {
+                                              "const": "imageSelection",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label",
+                                            "kind",
+                                            "items"
+                                          ],
+                                          "type": "object"
+                                        }
+                                      ]
+                                    },
+                                    "maxItems": 16,
+                                    "minItems": 1,
+                                    "type": "array"
+                                  },
+                                  "id": {
+                                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "component",
+                                  "fields",
+                                  "actions"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "maxItems": 64,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "surfaceId": {
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "surfaceId",
+                        "catalogId",
+                        "components"
+                      ],
+                      "type": "object"
+                    },
+                    "version": {
+                      "const": "1.0",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "createSurface"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 1,
+                "minItems": 1,
+                "type": "array"
+              },
+              "created_at": {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+                "type": "string"
+              },
+              "id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "image_assets": {
+                "description": "Optional immutable metadata for customer UUID images referenced by this tool's A2UI. IDs are unique and match Image.url exactly. Partial coverage is allowed; omit when unavailable. HTTP(S) and workspace images need no asset metadata. primary_date and llm_summary retain their upstream meaning; they are not necessarily capture time or verified facts.",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "asset_type": {
+                      "const": "IMAGE",
+                      "type": "string"
+                    },
+                    "id": {
+                      "maxLength": 36,
+                      "minLength": 36,
+                      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+                      "type": "string"
+                    },
+                    "llm_summary": {
+                      "maxLength": 4000,
+                      "type": "string"
+                    },
+                    "mime_type": {
+                      "maxLength": 100,
+                      "pattern": "^image\\/[A-Za-z0-9.+-]+$",
+                      "type": "string"
+                    },
+                    "original_filename": {
+                      "maxLength": 500,
+                      "type": "string"
+                    },
+                    "primary_date": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                      "type": "string"
+                    },
+                    "tags": {
+                      "items": {
+                        "maxLength": 200,
+                        "type": "string"
+                      },
+                      "maxItems": 50,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "asset_type"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              },
+              "message_id": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "output": {
+                "type": "string"
+              },
+              "role": {
+                "const": "tool",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pending",
+                  "running",
+                  "ok",
+                  "error"
+                ],
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              },
+              "tool_call_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "turn_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "message_id",
+              "turn_id",
+              "created_at",
+              "role",
+              "tool_call_id",
+              "tool",
+              "status",
+              "output"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "turn_artifacts": {
+      "description": "With include=artifacts: one entry per distinct non-null turn_id of items, in order of first appearance; an empty array when items is empty.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifacts": {
+            "description": "Every artifact the turn published so far, in the order of the turn result's list; empty when it published none.",
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "artifact_id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "cited": {
+                      "const": true,
+                      "description": "The turn's root reply cites this file. Absent otherwise, and on every record of a turn that failed with schedule_time_invalid.",
+                      "type": "boolean"
+                    },
+                    "kind": {
+                      "const": "workspace",
+                      "type": "string"
+                    },
+                    "media_type": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "name": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "path": {
+                      "maxLength": 4096,
+                      "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "tool_call_id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "artifact_id",
+                    "kind",
+                    "path",
+                    "name",
+                    "media_type",
+                    "size",
+                    "updated_at",
+                    "tool_call_id"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "artifact_id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "external_file_id": {
+                      "maxLength": 1024,
+                      "minLength": 1,
+                      "pattern": "^[\\x21-\\x7e]+$",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "external",
+                      "type": "string"
+                    },
+                    "media_type": {
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]*\\/[a-z0-9][a-z0-9!#$&^_.+-]*$",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "pattern": "^(?!workspace$)[a-z][a-z0-9_.-]{0,63}$",
+                      "type": "string"
+                    },
+                    "tool_call_id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "artifact_id",
+                    "kind",
+                    "source",
+                    "external_file_id",
+                    "name",
+                    "media_type",
+                    "tool_call_id"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "artifacts_truncated": {
+            "const": true,
+            "description": "Some artifacts of the turn are not listed, because a tool call changed or declared more files than can be published.",
+            "type": "boolean"
+          },
+          "turn_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "turn_id",
+          "artifacts"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "title": "RuntimeHistoryPage",
+  "type": "object"
+}

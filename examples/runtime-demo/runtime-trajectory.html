@@ -1,0 +1,770 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SuperClaw · Trajectory</title>
+  <style>
+    :root{
+      --bg:#0b0e14;--surface:#10141c;--raised:#151a24;--hover:#1a2030;--line:#222936;--line-strong:#2e3646;
+      --text:#e4e8f0;--text-2:#a3adbf;--text-3:#6f7a8e;
+      --accent:#7aa2ff;--accent-soft:rgba(122,162,255,.12);
+      --msg:#7aa2ff;--tool:#4fd1a1;--deleg:#f2b55c;--err:#ff8f85;--reason:#c49bff;--warn:#f2b55c;
+      --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+      font:13px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);color-scheme:dark;
+      -webkit-font-smoothing:antialiased;
+    }
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+    .main{display:flex;flex-direction:column;height:100dvh;min-height:480px}
+
+    .top{height:48px;flex-shrink:0;padding:0 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);background:var(--surface)}
+    .embedded .top{display:none}
+    .view-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg)}
+    .view-switch a,.view-switch span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .view-switch a{color:var(--text-2);transition:background .12s,color .12s}.view-switch a:hover{color:var(--text);background:var(--hover)}
+    .view-switch .current{color:#0b1222;background:var(--accent)}
+    .top-caption{margin-left:auto;color:var(--text-3);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+    .primary,.secondary{height:30px;border-radius:7px;padding:0 12px;font-size:12px;font-weight:500;white-space:nowrap;transition:background .12s,border-color .12s}
+    .primary{background:var(--accent);border:1px solid var(--accent);color:#0b1222;font-weight:600}.primary:hover{background:#94b4ff}
+    .secondary{background:var(--raised);border:1px solid var(--line-strong);color:var(--text-2)}.secondary:hover:not(:disabled){background:var(--hover);color:var(--text);border-color:#3a4458}
+    .hint{color:var(--text-3);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    .trace-view{flex:1;min-height:0;display:flex;flex-direction:column}
+    .trace-toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+    .trace-controls,.trace-find{display:flex;align-items:center;gap:8px;min-width:0}
+    .trace-controls{flex:1 1 760px}.trace-find{flex:0 1 400px;justify-content:flex-end}
+    .trace-controls input,.trace-controls select,.trace-find input{height:30px;background:var(--bg);border:1px solid var(--line-strong);border-radius:7px;padding:0 10px;min-width:0}
+    .trace-controls input:hover,.trace-controls select:hover,.trace-find input:hover{border-color:#3a4458}
+    .trace-controls select{width:150px;flex:none}.trace-controls input{flex:1 1 300px;min-width:240px;max-width:340px;font-family:var(--mono);font-size:12px}
+    .trace-find input{flex:1;max-width:340px}.trace-find .secondary{width:30px;padding:0}
+    input::placeholder{color:var(--text-3)}
+    .trace-divider{flex:none;width:1px;height:18px;background:var(--line-strong);margin:0 2px}
+    #traceIoStatus{overflow:hidden;text-overflow:ellipsis;max-width:220px}#traceIoStatus.error{color:var(--err)}
+    .trace-offline{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--deleg);border:1px solid rgba(242,181,92,.35);border-radius:4px;padding:1px 6px}
+    body.dragging .trace-ledger{outline:2px dashed var(--accent);outline-offset:-6px}
+
+    .trace-overview{padding:10px 20px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+    .trace-overview .meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--text-3);font-family:var(--mono)}
+    .trace-overview .meta span:nth-child(2){font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+    .trace-timeline{position:relative;height:48px;margin:6px 0;overflow:hidden;border:1px solid var(--line);border-radius:6px;
+      background:var(--surface) repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+    .trace-mark{position:absolute;height:6px;min-width:3px;border:0;border-radius:3px;padding:0;background:var(--msg);opacity:.85;cursor:pointer}
+    .trace-mark.tool{background:var(--tool)}.trace-mark.delegation{background:var(--deleg)}
+    .trace-mark:hover{opacity:1;z-index:2;box-shadow:0 0 0 2px rgba(255,255,255,.18)}.trace-mark.selected{opacity:1;box-shadow:0 0 0 2px var(--text)}
+    .trace-legend{display:flex;align-items:center;gap:14px;color:var(--text-2);font-size:11px}
+    .trace-legend span{display:inline-flex;align-items:center;gap:6px}
+    .trace-legend i{width:8px;height:8px;border-radius:2px;background:var(--msg)}.trace-legend .tool i{background:var(--tool)}.trace-legend .delegation i{background:var(--deleg)}
+    .trace-legend .trace-legend-note{margin-left:auto;color:var(--text-3)}
+    .trace-muted{color:var(--text-3)}
+
+    .trace-summary{display:flex;align-items:center;gap:16px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--surface);min-height:42px}
+    .trace-summary:empty{display:none}
+    .trace-counts{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+    .trace-counts strong{color:var(--text);font-weight:600}
+    .trace-sequence{flex:1;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+    .trace-sequence::before{content:"Sequence";flex:none;margin-right:6px;color:var(--text-3);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .trace-step{flex:none;height:24px;padding:0 9px;border-radius:6px;font:11.5px var(--mono);color:var(--tool);background:rgba(79,209,161,.07);border:1px solid rgba(79,209,161,.2)}
+    .trace-step.delegation{color:var(--deleg);background:rgba(242,181,92,.07);border-color:rgba(242,181,92,.22)}
+    .trace-step.error{color:var(--err);background:rgba(255,143,133,.08);border-color:rgba(255,143,133,.3)}
+    .trace-step.running,.trace-step.pending{color:var(--accent);background:var(--accent-soft);border-color:rgba(122,162,255,.3)}
+    .trace-step.selected{box-shadow:0 0 0 1px var(--text)}.trace-step:hover{filter:brightness(1.25)}
+    .trace-usage-total{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums;padding-left:16px;border-left:1px solid var(--line)}
+    .trace-usage-total strong{color:var(--text);font-weight:600}
+    .trace-step-arrow{flex:none;color:var(--text-3);font-size:11px}
+    .trace-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,36%);flex:1;min-height:0}
+    .trace-ledger{overflow:auto;padding:0 8px 0 12px;scrollbar-gutter:stable;background:var(--bg)}
+    .trace-ledger:focus-visible{outline-offset:-2px}
+
+    .trace-line{height:56px;display:flex;align-items:center;gap:10px;min-width:0;border-bottom:1px solid var(--line);padding-right:10px;border-radius:0}
+    .trace-line.scope{height:56px;align-items:flex-end;padding-bottom:8px;border-bottom-color:var(--line-strong);color:var(--text-3);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .trace-line.notice{color:var(--text-2);font-size:12px}
+    .trace-line:not(.scope):not(.notice):hover{background:var(--surface)}
+    .trace-line.trace-delegation{box-shadow:inset 2px 0 var(--deleg)}
+    .trace-line.selected,.trace-line.selected:hover{background:var(--accent-soft);box-shadow:inset 2px 0 var(--accent)}
+    .trace-line .trace-row{display:flex;align-items:center;gap:12px;flex:1;min-width:0;height:100%;padding:0 4px 0 10px;text-align:left;background:transparent;border:0}
+    .trace-kind{flex:none;width:64px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 0;
+      color:var(--msg);background:rgba(122,162,255,.1);border:1px solid rgba(122,162,255,.22)}
+    .trace-kind.tool{color:var(--tool);background:rgba(79,209,161,.08);border-color:rgba(79,209,161,.22)}
+    .trace-kind.delegation{color:var(--deleg);background:rgba(242,181,92,.08);border-color:rgba(242,181,92,.25)}
+    .trace-kind.user{color:var(--text-2);background:rgba(163,173,191,.08);border-color:rgba(163,173,191,.2)}
+    .trace-entry{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+    .trace-entry strong,.trace-entry small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .trace-entry strong{font-size:13px;font-weight:550;color:var(--text)}
+    .trace-entry small{font-size:11.5px;color:var(--text-3)}
+    .trace-clock{flex:none;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-3);font-family:var(--mono);font-variant-numeric:tabular-nums}
+    .trace-clock .trace-state{width:68px;display:flex;justify-content:flex-end}.trace-clock .trace-usage{width:64px;text-align:right;color:var(--text-2)}.trace-usage:not(:empty)::after{content:" tok";color:var(--text-3)}.trace-clock .trace-elapsed{width:52px;text-align:right;color:var(--text-2)}
+    .trace-pill{display:inline-flex;align-items:center;gap:5px;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:500;padding:1px 7px;border-radius:999px;
+      color:var(--text-2);background:rgba(163,173,191,.1)}
+    .trace-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+    .trace-pill.ok{color:var(--tool);background:rgba(79,209,161,.1)}.trace-pill.error{color:var(--err);background:rgba(255,143,133,.1)}
+    .trace-pill.running{color:var(--accent);background:var(--accent-soft)}
+    .trace-line .trace-fold,.trace-line .trace-fold-slot{flex:none;width:88px;height:26px;padding:0 9px;font-size:11px}
+    .trace-line.notice .secondary{height:26px}
+
+    .trace-inspector{overflow:auto;padding:20px 24px 28px;border-left:1px solid var(--line);background:var(--surface);min-width:0}
+    .trace-inspector h2{font-size:15px;font-weight:600;margin:0 0 14px;overflow-wrap:anywhere}
+    .trace-inspector h3{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:20px 0 8px}
+    .trace-inspector pre{font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;margin:0;padding:12px 14px;
+      color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+    .trace-fields{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;font-size:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+    .trace-fields dt{color:var(--text-3)}.trace-fields dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .trace-inspector details{margin-top:20px}
+    .trace-inspector summary{cursor:pointer;color:var(--text-3);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .trace-inspector summary:hover{color:var(--text-2)}
+    .trace-inspector details .trace-fields{margin-top:8px}
+    .trace-inspector .secondary{margin-top:2px}
+    .trace-model{font:12px var(--mono);margin-bottom:10px;overflow-wrap:anywhere}.trace-model .trace-muted{color:var(--text-3)}
+    .trace-tokens{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+    .trace-tokens-head{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--text-2)}
+    .trace-tokens-head strong{font:600 15px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
+    .trace-tokens-bar{display:flex;height:5px;border-radius:3px;overflow:hidden;background:var(--line)}
+    .trace-tokens-bar i{display:block;min-width:2px}
+    .trace-tokens-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 12px;font-size:11.5px;color:var(--text-3)}
+    .trace-tokens-key span{display:flex;align-items:center;gap:6px}.trace-tokens-key i{flex:none;width:7px;height:7px;border-radius:2px}
+    .trace-tokens-key b{margin-left:auto;font:500 11.5px var(--mono);color:var(--text-2);font-variant-numeric:tabular-nums}
+    .trace-note{margin:8px 0 0;font-size:11.5px;color:var(--text-3)}
+    .trace-warning{color:var(--warn)}.trace-error{color:var(--err)}
+    .trace-fields .trace-warning{font-family:inherit}
+    .trace-inspector h3.trace-warning{color:var(--warn)}
+
+    ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:5px;border:2px solid transparent;background-clip:padding-box}
+    ::-webkit-scrollbar-thumb:hover{background-color:#3a4458}::-webkit-scrollbar-track{background:transparent}
+
+    @media(max-width:850px){.trace-body{display:flex;flex-direction:column}.trace-ledger,.trace-inspector{min-height:35%;max-height:60%;flex:1}.trace-inspector{border-left:0;border-top:1px solid var(--line)}.trace-find{justify-content:flex-start}}
+    @media(max-width:650px){.top{padding:0 14px}.view-switch a,.view-switch span{padding:0 10px}.top-caption{display:none}.trace-toolbar,.trace-overview{padding-left:14px;padding-right:14px}.trace-controls input{max-width:none}.trace-legend .trace-legend-note{display:none}.trace-overview .meta span:nth-child(2){display:none}}
+    /* Liquid glass theme: styles only. Glass is limited to the top bar, toolbar, summary strip and inspector. */
+    :root{--text-3:#98a5ba;--glass-blur:blur(20px) saturate(170%);--ease-liquid:cubic-bezier(.3,1.4,.5,1)}
+    body{min-height:100dvh;background:radial-gradient(60% 55% at 10% 6%,rgba(79,140,255,.3),transparent 70%),radial-gradient(50% 50% at 94% 12%,rgba(167,110,255,.22),transparent 70%),radial-gradient(55% 55% at 80% 98%,rgba(34,211,238,.2),transparent 70%),#0b0e14;background-attachment:fixed}
+    .top,.trace-toolbar,.trace-summary,.trace-inspector{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 50%),rgba(16,21,33,.55);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+    .trace-overview,.trace-ledger{background:rgba(8,11,18,.4)}
+    .view-switch{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.4)}
+    .view-switch .current,.primary{background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(79,140,255,.38)}
+    .secondary,.trace-controls input,.trace-controls select,.trace-find input{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(30,40,60,.55);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+    .trace-inspector pre,.trace-fields,.trace-tokens{background:rgba(8,12,20,.55);border-color:rgba(255,255,255,.14)}
+    .trace-timeline{background-color:rgba(16,21,33,.55);border-color:rgba(255,255,255,.14)}
+    .trace-line:not(.scope):not(.notice):hover{background:rgba(255,255,255,.07)}
+    .primary,.secondary{transition:background-color .25s,border-color .25s,box-shadow .3s,transform .35s var(--ease-liquid)}
+    .primary:hover:not(:disabled),.secondary:hover:not(:disabled){transform:translateY(-1px) scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.35),0 0 16px rgba(122,162,255,.25)}
+    .primary:active:not(:disabled),.secondary:active:not(:disabled){transform:scale(.97);transition-duration:.1s}
+    @media(prefers-reduced-motion:reduce){.primary,.secondary{transition:none}.primary:hover:not(:disabled),.secondary:hover:not(:disabled){transform:none}}
+    @media(prefers-reduced-transparency:reduce){.top,.trace-toolbar,.trace-summary,.trace-inspector{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}}
+  </style>
+</head>
+<body>
+<main class="main">
+  <header class="top"><nav class="view-switch" aria-label="Switch view"><a id="chatLink" href="/">💬 Chat</a><span class="current" aria-current="page">Trajectory</span></nav><span class="trace-offline" id="traceOffline" hidden>Offline file</span><span class="top-caption">Runtime · local debug</span></header>
+  <section class="trace-view" id="traceView" aria-label="Trajectory">
+    <div class="trace-toolbar">
+      <form class="trace-controls" id="traceForm"><select id="traceTurns" aria-label="Turns in this thread"><option value="">Thread turns</option></select><input id="traceId" aria-label="Turn ID" placeholder="or paste a turn ID" autocomplete="off" spellcheck="false"><button class="primary" type="submit">Load</button><button class="secondary" id="traceRefresh" type="button">Refresh</button><span class="trace-divider"></span><button class="secondary" id="traceExport" type="button" title="Fetch every page and child delegation, then download JSON">Export</button><button class="secondary" id="traceImport" type="button" title="Open an exported trajectory JSON (or drop it on the page)">Open file</button><input id="traceFile" type="file" accept=".json,application/json" hidden><span id="traceIoStatus" class="hint" aria-live="polite"></span></form>
+      <div class="trace-find"><input id="traceSearch" type="search" placeholder="Search loaded records" aria-label="Search loaded records"><span id="traceMatches" class="hint" aria-live="polite"></span><button class="secondary" id="tracePrev" type="button" aria-label="Previous match">↑</button><button class="secondary" id="traceNext" type="button" aria-label="Next match">↓</button></div>
+    </div>
+    <div class="trace-overview" id="traceOverview" aria-label="Timeline of loaded records"></div>
+    <div class="trace-summary" id="traceSummary" aria-label="Tool call summary"></div>
+    <div class="trace-body"><div class="trace-ledger" id="traceLedger" tabindex="0" aria-label="Trajectory records"></div><aside class="trace-inspector" id="traceInspector" aria-label="Record details"></aside></div>
+  </section>
+</main>
+<script>
+  // Inside the chat page's dialog the chat page provides the frame, so the view switch is hidden.
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const state = { token: '', threadId: params.get('thread_id'), threadTurns: [], trace: { open: true, turnId: null, turns: [], selected: null, version: 0, status: '', query: '', rows: [], matches: [] } };
+  async function api(path, init = {}) {
+    const response = await fetch(path, { ...init, headers: { authorization: 'Bearer ' + state.token, ...init.headers } });
+    const type = response.headers.get('content-type') || '';
+    const value = type.includes('json') ? await response.json() : null;
+    if (!response.ok) { const error = new Error(value?.detail || value?.title || 'HTTP ' + response.status); error.status = response.status; throw error; }
+    return value;
+  }
+  // Runtime has no per-thread turn listing; history items name the turn that produced them. Newest first, bounded.
+  const TRACE_TURN_LIMIT = 100;
+  async function threadTurnIds(threadId) {
+    const ids = []; let cursor = null;
+    do {
+      const page = await api('/v1/workspaces/default/threads/' + encodeURIComponent(threadId) + '/history' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
+      // Pages run newest to oldest, items within a page oldest to newest.
+      for (const item of [...page.items].reverse()) if (item.turn_id && !ids.includes(item.turn_id)) ids.push(item.turn_id);
+      cursor = page.next_cursor;
+    } while (cursor && ids.length < TRACE_TURN_LIMIT);
+    return ids.slice(0, TRACE_TURN_LIMIT);
+  }
+  function renderTraceTurns() {
+    const list = $('traceTurns'); list.replaceChildren();
+    const prompt = document.createElement('option'); prompt.value = ''; prompt.textContent = 'Thread turns'; list.append(prompt);
+    for (const id of state.threadTurns) { const option = document.createElement('option'); option.value = id; option.textContent = id.length > 12 ? id.slice(0, 8) + '…' + id.slice(-4) : id; option.title = id; list.append(option); }
+    list.value = state.trace.turnId && state.threadTurns.includes(state.trace.turnId) ? state.trace.turnId : '';
+  }
+  function traceScope(delegationId = null, turnId = null) { return { delegationId, turnId, items: [], nextCursor: null, loading: false, loaded: false, error: '', children: new Map(), collapsed: new Set(), audit: null }; }
+  function traceTime(value) { return value === null || value === undefined ? 'Unknown' : new Date(value).toLocaleString('sv-SE', { hour12: false }); }
+  function traceElapsed(item) {
+    if (item.started_at === null || item.finished_at === null) return '';
+    const ms = Date.parse(item.finished_at) - Date.parse(item.started_at);
+    if (ms < 0) return '';
+    return ms < 1000 ? ms + 'ms' : ms < 60000 ? (ms / 1000).toFixed(1) + 's' : Math.floor(ms / 60000) + 'm ' + ((ms % 60000) / 1000).toFixed(1) + 's';
+  }
+  function traceDuration(item) { const elapsed = traceElapsed(item); return elapsed ? ' · ' + elapsed : ''; }
+  // The turn's approvals and artifacts, read with the root scope's first page; a child scope looks them up through its turn.
+  function traceAudit(scope) { return state.trace.turns.find((entry) => entry.scope.turnId === scope.turnId)?.scope.audit ?? null; }
+  const traceApprovalStatus = { pending: 'Pending', expired: 'Expired · denied after the timeout', closed: 'Closed · no one answered' };
+  function traceApprovalText(approval) { return approval.status === 'answered' ? 'Answered · ' + approval.decision : traceApprovalStatus[approval.status] || approval.status; }
+  const traceApprovalGranted = (approval) => approval.status === 'answered' && approval.decision !== 'deny';
+  function traceArtifactText(artifact) {
+    return artifact.kind === 'workspace' ? artifact.path + ' · ' + artifact.media_type + ' · ' + artifact.size.toLocaleString('en-US') + ' B'
+      : artifact.source + ':' + artifact.external_file_id + ' · ' + artifact.media_type;
+  }
+  function traceCallRecords(scope, item, kind) {
+    const audit = item.tool_call_id ? traceAudit(scope) : null;
+    return audit ? audit[kind].filter((record) => record.tool_call_id === item.tool_call_id) : [];
+  }
+  const traceStatus = { pending: 'Pending', running: 'Running', ok: 'Done', error: 'Failed' };
+  const traceTurnStatus = { accepted: 'Accepted', running: 'Running', completed: 'Completed', failed: 'Failed', cancelled: 'Cancelled', interrupted_unconfirmed: 'Interrupted (unconfirmed)' };
+  function traceLabel(item, scope = null) {
+    if (item.role === 'user') return scope?.delegationId ? 'Delegated prompt' : 'User input';
+    if (item.role === 'assistant') return 'Agent text';
+    if (item.role === 'delegation') return 'Delegation · task';
+    return 'Tool · ' + item.tool;
+  }
+  function tracePreview(item) { return item.role === 'tool' ? item.output : item.role === 'delegation' ? item.summary : item.text; }
+  function traceNode(tag, text, className = '') { const node = document.createElement(tag); node.textContent = text; node.className = className; return node; }
+  // Model and tokens belong to the native message's single model call; every record of that message repeats them.
+  const TRACE_TOKENS = [['input', 'Input', 'var(--accent)'], ['output', 'Output', 'var(--tool)'], ['reasoning', 'Reasoning', 'var(--reason)'],
+    ['cache_read', 'Cache read', 'var(--text-3)'], ['cache_write', 'Cache write', 'var(--deleg)']];
+  function traceTokenTotal(tokens) { return TRACE_TOKENS.reduce((sum, [key]) => sum + tokens[key], 0); }
+  function traceCount(value) { return value < 1000 ? String(value) : value < 1e6 ? (value / 1000).toFixed(value < 1e5 ? 1 : 0) + 'k' : (value / 1e6).toFixed(value < 1e7 ? 2 : 1) + 'M'; }
+  function traceModelName(model) { return model.provider_id + '/' + model.model_id; }
+  function traceUsageTitle(item) {
+    return [item.model ? traceModelName(item.model) : 'Model not reported',
+      ...(item.tokens ? TRACE_TOKENS.map(([key, label]) => label + ' ' + item.tokens[key].toLocaleString('en-US')) : ['Tokens not reported'])].join('\n');
+  }
+  function traceSearchText(item, scope) { return (traceLabel(item, scope) + ' ' + (tracePreview(item) || '') + (item.model ? ' ' + item.model.model_id : '')).toLocaleLowerCase(); }
+  function traceHasMatch(scope, query) {
+    return scope.items.some((item) => traceSearchText(item, scope).includes(query) ||
+      (item.role === 'delegation' && !scope.collapsed.has(item.delegation_id) && scope.children.has(item.delegation_id) && traceHasMatch(scope.children.get(item.delegation_id), query)));
+  }
+  // A stored wait for the local model shows in the root scope, or for a sub-agent in the scope of its latest delegation
+  // that started by then (its first delegation when none did).
+  function traceQueueText(wait) {
+    return 'Queued for the local model · ' + (wait.ended_at === null ? 'waiting' : Math.round(wait.waited_ms / 1000) + ' s') + ' · from position ' + wait.first_position;
+  }
+  function traceDelegations(scope, found = []) {
+    for (const item of scope.items) {
+      if (item.role !== 'delegation') continue;
+      found.push(item);
+      const child = scope.children.get(item.delegation_id);
+      if (child) traceDelegations(child, found);
+    }
+    return found;
+  }
+  function traceQueueWaits(scope) {
+    const root = state.trace.turns.find((entry) => entry.scope.turnId === scope.turnId)?.scope;
+    const waits = root?.audit?.queueWaits ?? [];
+    if (!waits.length) return [];
+    const delegations = traceDelegations(root);
+    return waits.filter((wait) => {
+      if (wait.child_ref === null) return scope.delegationId === null;
+      const started = Date.parse(wait.started_at);
+      const candidates = delegations.filter((item) => item.child_ref === wait.child_ref);
+      const before = candidates.filter((item) => item.started_at !== null && Date.parse(item.started_at) <= started)
+        .sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at));
+      return (before.at(-1) ?? candidates[0])?.delegation_id === scope.delegationId;
+    });
+  }
+  function traceRows() {
+    const rows = [], matches = [], query = state.trace.query.trim().toLocaleLowerCase();
+    if (state.trace.status) rows.push({ kind: 'notice', text: state.trace.status, depth: 0 });
+    function addScope(scope, depth, turn) {
+      if (turn) {
+        const prompt = scope.items.find((item) => item.role === 'user')?.text;
+        rows.push({ kind: 'notice', depth, text: ['Turn ' + turn.id.slice(0, 8), traceTurnStatus[turn.status] || turn.status, traceTime(Date.parse(turn.created_at)),
+          ...(turn.error ? ['Error ' + turn.error.code] : []),
+          ...(prompt ? ['“' + (prompt.length > 20 ? prompt.slice(0, 20) + '…' : prompt) + '”'] : [])].join(' · ') });
+        if (scope.audit?.approvals.length) rows.push({ kind: 'notice', depth: depth + 1,
+          text: 'Approvals · ' + scope.audit.approvals.map((approval) => approval.permission + ': ' + (approval.status === 'answered' ? approval.decision : approval.status)).join(' · ') });
+        if (scope.audit?.artifacts.length) rows.push({ kind: 'notice', depth: depth + 1,
+          text: 'Artifacts · ' + scope.audit.artifacts.length + (scope.audit.truncated ? ' (list incomplete)' : '') + ' · ' + scope.audit.artifacts.slice(0, 3).map((artifact) => artifact.name).join(', ') + (scope.audit.artifacts.length > 3 ? ', …' : '') });
+      } else rows.push({ kind: 'scope', scope, depth });
+      for (const wait of traceQueueWaits(scope)) rows.push({ kind: 'notice', depth: depth + 1, text: traceQueueText(wait) });
+      if (scope.loading) rows.push({ kind: 'notice', text: 'Loading trace…', depth: depth + 1 });
+      if (scope.error) rows.push({ kind: 'retry', text: scope.error, scope, depth: depth + 1 });
+      if (scope.loaded && !scope.items.length) rows.push({ kind: 'notice', text: 'No records in this scope.', depth: depth + 1 });
+      for (const item of scope.items) {
+        const child = item.role === 'delegation' && !scope.collapsed.has(item.delegation_id) ? scope.children.get(item.delegation_id) : null;
+        const match = query && traceSearchText(item, scope).includes(query);
+        if (query && !match && !(child && traceHasMatch(child, query))) continue;
+        const index = rows.push({ kind: 'item', item, scope, depth: depth + 1 }) - 1;
+        if (match) matches.push(index);
+        if (child) addScope(child, depth + 1);
+      }
+      if (scope.nextCursor && !scope.loading) rows.push({ kind: 'more', scope, depth: depth + 1 });
+    }
+    if (state.trace.turns.length) {
+      rows.push({ kind: 'scope', scope: null, depth: 0 });
+      for (const { turn, scope } of state.trace.turns) addScope(scope, 0, turn);
+    } else rows.push({ kind: 'notice', text: 'Pick a recent turn or paste a turn ID to load the session trajectory.', depth: 0 });
+    if (query && !matches.length) rows.push({ kind: 'notice', text: 'No matches in loaded, expanded records. Expand delegations or load more to widen the search.', depth: 0 });
+    return { rows, matches };
+  }
+  function selectTraceRow(row, index) {
+    state.trace.selected = { item: row.item, scope: row.scope };
+    const ledger = $('traceLedger'); ledger.scrollTop = Math.max(0, index * 56 - (ledger.clientHeight || 560) / 2);
+    renderTrace();
+  }
+  function renderTraceLine(row, index) {
+    const selected = row.kind === 'item' && state.trace.selected?.item === row.item;
+    const line = traceNode('div', '', 'trace-line ' + (row.kind === 'scope' ? 'scope' : row.kind === 'item' && row.item.role === 'delegation' ? 'trace-delegation' : row.kind === 'item' ? '' : 'notice') + (selected ? ' selected' : ''));
+    line.style.paddingLeft = Math.min(row.depth, 7) * 16 + 'px';
+    if (row.kind === 'scope') { line.append(traceNode('span', row.depth ? '↳ Child agent · this delegation' : 'Root · execution order')); return line; }
+    if (row.kind === 'notice') { line.append(traceNode('span', row.text)); return line; }
+    if (row.kind === 'more' || row.kind === 'retry') {
+      if (row.kind === 'retry') line.append(traceNode('span', row.text, 'trace-error'));
+      const action = traceNode('button', row.kind === 'more' ? 'Load more…' : 'Retry', 'secondary'); action.type = 'button';
+      action.onclick = () => { void loadTracePage(row.scope); }; line.append(action); return line;
+    }
+    const item = row.item, label = traceLabel(item, row.scope);
+    const button = traceNode('button', '', 'trace-row'); button.type = 'button'; button.onclick = () => { selectTraceRow(row, index); };
+    button.append(traceNode('span', item.role === 'delegation' ? 'Task' : item.role === 'tool' ? 'Tool' : item.role === 'user' ? 'Input' : 'Text', 'trace-kind ' + item.role));
+    const entry = traceNode('span', '', 'trace-entry'); entry.append(traceNode('strong', label));
+    const preview = item.role === 'delegation' ? 'Open details to read the call summary' : tracePreview(item);
+    entry.append(traceNode('small', preview ? String(preview).replace(/\s+/g, ' ').slice(0, 140) : '(empty)'));
+    button.append(entry); line.append(button);
+    const clock = traceNode('span', '', 'trace-clock');
+    const badge = traceNode('span', '', 'trace-state'); clock.append(badge);
+    if (item.status) badge.append(traceNode('span', traceStatus[item.status], 'trace-pill ' + item.status));
+    for (const approval of traceCallRecords(row.scope, item, 'approvals')) badge.append(traceNode('span', 'Approval · ' + (approval.status === 'answered' ? approval.decision : approval.status), 'trace-pill ' + (traceApprovalGranted(approval) ? 'ok' : 'error')));
+    if (item.finish_reason === 'length') badge.append(traceNode('span', 'Truncated', 'trace-pill error'));
+    if (item.call_error) badge.append(traceNode('span', 'Call error', 'trace-pill error'));
+    if (item.role === 'delegation' && item.child_status !== 'unknown') badge.append(traceNode('span', 'Child · ' + item.child_status, 'trace-pill ' + (item.child_status === 'failed' || item.child_status === 'cancelled' ? 'error' : item.child_status === 'running' ? 'running' : 'ok')));
+    const firstOfCall = item.tokens && row.scope.items.find((other) => other.message_id === item.message_id) === item;
+    const usage = traceNode('span', firstOfCall ? traceCount(traceTokenTotal(item.tokens)) : '', 'trace-usage');
+    if (firstOfCall) usage.title = traceUsageTitle(item) + '\nShared by every record of this message';
+    clock.append(usage, traceNode('span', new Date(item.created_at).toLocaleTimeString('en-GB', { hour12: false })), traceNode('span', traceElapsed(item), 'trace-elapsed'));
+    line.append(clock);
+    if (item.role === 'delegation') {
+      const child = row.scope.children.get(item.delegation_id), expanded = child && !row.scope.collapsed.has(item.delegation_id);
+      const fold = traceNode('button', expanded ? '▾ Collapse' : '▸ Expand', 'secondary trace-fold'); fold.type = 'button';
+      fold.onclick = () => {
+        if (!child) { const next = traceScope(item.delegation_id, row.scope.turnId); row.scope.children.set(item.delegation_id, next); void loadTracePage(next); }
+        else if (expanded) row.scope.collapsed.add(item.delegation_id);
+        else row.scope.collapsed.delete(item.delegation_id);
+        if (state.trace.selected?.scope !== row.scope) state.trace.selected = null;
+        renderTrace();
+      };
+      line.append(fold);
+    } else line.append(traceNode('span', '', 'trace-fold-slot'));
+    return line;
+  }
+  function renderTraceLedger() {
+    const ledger = $('traceLedger'), rows = state.trace.rows, position = ledger.scrollTop;
+    const height = ledger.clientHeight || 560;
+    const start = Math.max(0, Math.min(rows.length - 1, Math.floor(position / 56) - 8));
+    const end = Math.min(rows.length, start + Math.ceil(height / 56) + 16);
+    ledger.replaceChildren();
+    const before = traceNode('div', ''); before.style.height = start * 56 + 'px'; ledger.append(before);
+    for (let i = start; i < end; i++) ledger.append(renderTraceLine(rows[i], i));
+    const after = traceNode('div', ''); after.style.height = (rows.length - end) * 56 + 'px'; ledger.append(after);
+    ledger.scrollTop = Math.min(position, Math.max(0, rows.length * 56 - height));
+  }
+  function renderTraceOverview() {
+    const area = $('traceOverview'); area.replaceChildren();
+    const records = state.trace.rows.filter((row) => row.kind === 'item').map((row) => row.item);
+    if (!records.length) { area.append(traceNode('span', 'Timeline appears once a trace is loaded.', 'trace-muted')); return; }
+    const startOf = (item) => Date.parse(item.started_at ?? item.created_at);
+    const endOf = (item) => item.finished_at !== null && item.started_at !== null && Date.parse(item.finished_at) >= Date.parse(item.started_at)
+      ? Date.parse(item.finished_at) : startOf(item);
+    let first = Infinity, last = -Infinity;
+    for (const item of records) { first = Math.min(first, startOf(item)); last = Math.max(last, endOf(item)); }
+    const span = Math.max(last - first, 1);
+    const aggregate = records.length > 200;
+    const legend = traceNode('div', '', 'meta'); legend.append(traceNode('span', traceTime(first)),
+      traceNode('span', aggregate ? 'Trusted times · records aggregated into points (click to jump to the first)' : 'Trusted times · bars have a known start and end, dots do not'), traceNode('span', traceTime(last)));
+    const timeline = traceNode('div', '', 'trace-timeline');
+    const points = [], buckets = new Map();
+    for (const [index, row] of state.trace.rows.entries()) {
+      if (row.kind !== 'item') continue;
+      const item = row.item, from = startOf(item), to = endOf(item);
+      if (aggregate) {
+        const key = item.role + ':' + Math.min(63, Math.floor((from - first) / span * 64));
+        const existing = buckets.get(key);
+        if (existing) { existing.count++; if (state.trace.selected?.item === item) existing.selected = true; continue; }
+        const point = { row, index, from, to: from, count: 1, selected: state.trace.selected?.item === item };
+        buckets.set(key, point); points.push(point);
+      } else points.push({ row, index, from, to, count: 1, selected: state.trace.selected?.item === item });
+    }
+    for (const { row, index, from, to, count, selected } of points) {
+      const item = row.item;
+      const mark = traceNode('button', '', 'trace-mark ' + item.role + (selected ? ' selected' : ''));
+      mark.type = 'button'; mark.title = aggregate ? count + ' × ' + traceLabel(item, row.scope) + ' · ' + traceTime(from) : traceLabel(item, row.scope) + ' · ' + traceTime(from) + traceDuration(item);
+      mark.setAttribute('aria-label', mark.title);
+      mark.style.left = (from - first) / span * 100 + '%';
+      mark.style.width = to > from ? Math.max((to - from) / span * 100, 0.4) + '%' : '3px';
+      mark.style.top = (item.role === 'tool' ? 8 : item.role === 'delegation' ? 19 : item.role === 'assistant' ? 30 : 39) + 'px';
+      mark.onclick = () => { selectTraceRow(row, index); }; timeline.append(mark);
+    }
+    const key = traceNode('div', '', 'trace-legend');
+    for (const [label, role] of [['Message', 'message'], ['Tool', 'tool'], ['Delegation', 'delegation']]) {
+      const entry = traceNode('span', '', role); entry.append(traceNode('i', ''), traceNode('span', label)); key.append(entry);
+    }
+    key.append(traceNode('span', 'Search and timeline cover loaded, expanded records only', 'trace-legend-note'));
+    area.append(legend, timeline, key);
+  }
+  function traceFields(entries) {
+    const list = traceNode('dl', '', 'trace-fields');
+    for (const [label, value, className = ''] of entries) list.append(traceNode('dt', label), traceNode('dd', value, className));
+    return list;
+  }
+  function traceCalls() {
+    const calls = [];
+    function walk(scope, depth) {
+      for (const item of scope.items) {
+        if (item.role !== 'tool' && item.role !== 'delegation') continue;
+        calls.push({ item, depth });
+        const child = item.role === 'delegation' && !scope.collapsed.has(item.delegation_id) ? scope.children.get(item.delegation_id) : null;
+        if (child) walk(child, depth + 1);
+      }
+    }
+    for (const { scope } of state.trace.turns) walk(scope, 0);
+    return calls;
+  }
+  function traceModelCalls() {
+    const calls = new Map();
+    function walk(scope) {
+      for (const item of scope.items) {
+        if (item.tokens && !calls.has(item.message_id)) calls.set(item.message_id, item);
+        const child = item.role === 'delegation' && !scope.collapsed.has(item.delegation_id) ? scope.children.get(item.delegation_id) : null;
+        if (child) walk(child);
+      }
+    }
+    for (const { scope } of state.trace.turns) walk(scope);
+    return [...calls.values()];
+  }
+  function renderTraceUsageTotal() {
+    const calls = traceModelCalls(); if (!calls.length) return null;
+    const total = traceNode('div', '', 'trace-usage-total'), models = new Map();
+    let sum = 0;
+    for (const item of calls) {
+      const tokens = traceTokenTotal(item.tokens), name = item.model ? traceModelName(item.model) : 'unreported model';
+      sum += tokens; models.set(name, (models.get(name) || 0) + tokens);
+    }
+    total.append(traceNode('strong', traceCount(sum)), traceNode('span', 'tokens over'), traceNode('strong', String(calls.length)),
+      traceNode('span', (calls.length === 1 ? 'model call' : 'model calls') + ' · loaded, expanded records'));
+    total.title = [...models].map(([name, tokens]) => name + ' · ' + tokens.toLocaleString('en-US')).join('\n') + '\nLoaded, expanded records only; messages without usage are not counted';
+    return total;
+  }
+  function renderTraceSummary() {
+    const area = $('traceSummary'); area.replaceChildren();
+    const calls = traceCalls(), usage = renderTraceUsageTotal();
+    if (!calls.length) { if (usage) area.append(usage); return; }
+    const tally = { ok: 0, error: 0, running: 0, pending: 0 };
+    for (const { item } of calls) if (item.status in tally) tally[item.status]++;
+    const counts = traceNode('div', '', 'trace-counts');
+    counts.append(traceNode('strong', String(calls.length)), traceNode('span', calls.length === 1 ? 'call' : 'calls'));
+    for (const status of ['ok', 'error', 'running', 'pending']) {
+      if (tally[status] || status === 'ok' || status === 'error') counts.append(traceNode('span', tally[status] + ' ' + traceStatus[status], 'trace-pill ' + status));
+    }
+    const sequence = traceNode('div', '', 'trace-sequence');
+    const steps = [];
+    for (const call of calls) {
+      const name = call.item.role === 'delegation' ? 'task' : call.item.tool, last = steps.at(-1);
+      if (last && last.name === name && last.depth === call.depth && last.status === call.item.status) { last.items.push(call.item); continue; }
+      steps.push({ name, depth: call.depth, status: call.item.status, role: call.item.role, items: [call.item] });
+    }
+    for (const [index, step] of steps.entries()) {
+      if (index) sequence.append(traceNode('span', '→', 'trace-step-arrow'));
+      const selected = step.items.includes(state.trace.selected?.item);
+      const chip = traceNode('button', (step.depth ? '↳ ' : '') + step.name + (step.items.length > 1 ? ' ×' + step.items.length : ''),
+        'trace-step ' + step.role + ' ' + step.status + (selected ? ' selected' : ''));
+      chip.type = 'button'; chip.title = traceLabel(step.items[0]) + ' · ' + traceStatus[step.status] + (step.depth ? ' · child depth ' + step.depth : '');
+      chip.onclick = () => {
+        const target = state.trace.rows.findIndex((row) => row.kind === 'item' && row.item === step.items[0]);
+        if (target >= 0) selectTraceRow(state.trace.rows[target], target);
+      };
+      sequence.append(chip);
+    }
+    area.append(counts, ...(usage ? [usage] : []), sequence);
+  }
+  const traceErrorKind = { denied: 'Denied by an approval', interrupted: 'Interrupted', invalid_input: 'Invalid arguments from the model', failed: 'Failed' };
+  const traceChildStatus = { unknown: 'Unknown — the child did not finish before the turn ended, or is gone', running: 'Running',
+    completed: 'Completed', failed: 'Failed', cancelled: 'Cancelled' };
+  function traceModelCall(item, scope) {
+    const box = traceNode('div', '');
+    const model = traceNode('div', '', 'trace-model');
+    if (item.model) model.append(traceNode('span', item.model.provider_id + ' / ', 'trace-muted'), traceNode('span', item.model.model_id));
+    else model.append(traceNode('span', 'Model not reported', 'trace-muted'));
+    model.title = 'As reported by the agent; not the upstream model the router resolved'; box.append(model);
+    box.append(traceNode('p', 'Finish reason · ' + (item.finish_reason ?? 'not reported') + (item.finish_reason === 'length' ? ' — the reply was cut off at the generation limit' : ''), item.finish_reason === 'length' ? 'trace-warning' : 'trace-note'));
+    if (item.call_error) box.append(traceNode('p', 'Call error · ' + item.call_error.code + ' · ' + item.call_error.message, 'trace-warning'));
+    box.append(traceNode('p', 'Reasoning effort · ' + (item.reasoning_effort ?? 'model default') + ' · first output ' +
+      (item.first_output_ms == null ? 'not reported' : (item.first_output_ms / 1000).toFixed(1) + ' s after the step started'), 'trace-note'));
+    if (!item.tokens) { box.append(traceNode('p', 'Token usage not reported for this message.', 'trace-note')); return box; }
+    const usage = traceNode('div', '', 'trace-tokens'), head = traceNode('div', '', 'trace-tokens-head');
+    head.append(traceNode('strong', traceTokenTotal(item.tokens).toLocaleString('en-US')), traceNode('span', 'tokens'));
+    const bar = traceNode('div', '', 'trace-tokens-bar'), key = traceNode('div', '', 'trace-tokens-key');
+    for (const [field, label, color] of TRACE_TOKENS) {
+      const value = item.tokens[field];
+      if (value) { const part = traceNode('i', ''); part.style.flex = String(value); part.style.background = color; part.title = label + ' · ' + value.toLocaleString('en-US'); bar.append(part); }
+      const entry = traceNode('span', ''), swatch = traceNode('i', ''); swatch.style.background = color;
+      entry.append(swatch, traceNode('span', label), traceNode('b', value.toLocaleString('en-US'))); key.append(entry);
+    }
+    usage.append(head, bar, key); box.append(usage);
+    const shared = scope.items.filter((other) => other.message_id === item.message_id).length;
+    if (shared > 1) box.append(traceNode('p', 'One model call produced this message; its ' + shared + ' loaded records share these figures.', 'trace-note'));
+    return box;
+  }
+  function renderTraceInspector() {
+    const panel = $('traceInspector'); panel.replaceChildren();
+    const selected = state.trace.selected;
+    if (!selected) { panel.append(traceNode('h2', 'Record details'), traceNode('p', 'Select a record to see its timing, status and content.', 'trace-muted')); return; }
+    const { item } = selected;
+    panel.append(traceNode('h2', traceLabel(item, selected.scope)));
+    panel.append(traceFields([['Created', traceTime(item.created_at)], ['Started', traceTime(item.started_at)], ['Finished', traceTime(item.finished_at)],
+      ...(item.status ? [['Call status', traceStatus[item.status] + traceDuration(item)]] : []),
+      ...(item.error_kind ? [['Failure', traceErrorKind[item.error_kind] || item.error_kind, 'trace-warning']] : []),
+      ...(item.role === 'tool' && item.output_truncated ? [['Output', 'Shortened — the tool returned more than shown', 'trace-warning']] : []),
+      ...(item.role === 'delegation' ? [['Child status', traceChildStatus[item.child_status] || item.child_status, item.child_status === 'completed' || item.child_status === 'running' ? '' : 'trace-warning'],
+        ...(item.child_error ? [['Child error', item.child_error.code + ' · ' + item.child_error.message, 'trace-warning']] : []),
+        ...(item.child_tokens ? [['Child tokens', traceTokenTotal(item.child_tokens).toLocaleString('en-US') + (item.child_tokens.complete ? '' : ' (incomplete)')]] : [])] : [])]));
+    if (item.role !== 'user') panel.append(traceNode('h3', 'Model call'), traceModelCall(item, selected.scope));
+    const content = tracePreview(item);
+    panel.append(traceNode('h3', item.role === 'tool' ? 'Output' : item.role === 'delegation' ? 'Call summary' : 'Content'), traceNode('pre', content || '(empty)'));
+    if (item.role === 'tool' || item.role === 'delegation') {
+      panel.append(traceNode('h3', 'Input · raw, may contain sensitive data', 'trace-warning'));
+      const reveal = traceNode('button', 'Show input', 'secondary'); reveal.type = 'button';
+      reveal.onclick = () => { reveal.replaceWith(traceNode('pre', item.input === null ? '(not recorded)' : JSON.stringify(item.input, null, 2))); };
+      panel.append(reveal);
+    }
+    const approvals = traceCallRecords(selected.scope, item, 'approvals'), artifacts = traceCallRecords(selected.scope, item, 'artifacts');
+    if (approvals.length) {
+      panel.append(traceNode('h3', 'Approvals'), traceFields(approvals.map((approval) => [approval.permission + (approval.patterns.length ? ' · ' + approval.patterns.join(', ') : ''),
+        traceApprovalText(approval) + ' · asked until ' + traceTime(Date.parse(approval.expires_at)), traceApprovalGranted(approval) ? '' : 'trace-warning'])));
+    }
+    if (artifacts.length) panel.append(traceNode('h3', 'Artifacts'), traceFields(artifacts.map((artifact) => [artifact.name, traceArtifactText(artifact) + (artifact.cited ? ' · cited' : '')])));
+    const refs = traceNode('details', ''); refs.append(traceNode('summary', 'Public references'));
+    refs.append(traceFields([['Message', item.message_id], ...(item.tool_call_id ? [['Call', item.tool_call_id]] : []),
+      ...(item.delegation_id ? [['Delegation', item.delegation_id], ['Child', item.child_ref]] : [])]));
+    panel.append(refs);
+  }
+  function renderTrace() {
+    const { rows, matches } = traceRows(); state.trace.rows = rows; state.trace.matches = matches;
+    $('traceMatches').textContent = state.trace.query ? matches.length + (matches.length === 1 ? ' match' : ' matches') : rows.filter((row) => row.kind === 'item').length + ' loaded';
+    $('tracePrev').disabled = $('traceNext').disabled = !matches.length;
+    $('traceExport').disabled = !state.trace.turns.length;
+    renderTraceLedger(); renderTraceOverview(); renderTraceSummary(); renderTraceInspector();
+  }
+  function navigateTraceMatch(direction) {
+    const matches = state.trace.matches; if (!matches.length) return;
+    const current = state.trace.rows.findIndex((row) => row.kind === 'item' && row.item === state.trace.selected?.item);
+    const next = direction > 0 ? matches.find((index) => index > current) ?? matches[0] : matches.findLast((index) => index < current) ?? matches.at(-1);
+    selectTraceRow(state.trace.rows[next], next);
+  }
+  function navigateTraceRow(direction) {
+    const rows = state.trace.rows;
+    const current = rows.findIndex((row) => row.kind === 'item' && row.item === state.trace.selected?.item);
+    const from = current < 0 ? direction > 0 ? -1 : rows.length : current;
+    for (let i = from + direction; i >= 0 && i < rows.length; i += direction) {
+      if (rows[i].kind === 'item') { selectTraceRow(rows[i], i); return; }
+    }
+  }
+  async function loadTracePage(scope, retry = true) {
+    if (scope.loading || !state.trace.open || !scope.turnId || state.trace.offline) return;
+    const version = state.trace.version; scope.loading = true; scope.error = ''; renderTrace();
+    const params = new URLSearchParams({ limit: '20' });
+    if (scope.delegationId) params.set('delegation_id', scope.delegationId);
+    if (scope.nextCursor) params.set('cursor', scope.nextCursor);
+    const first = !scope.delegationId && !scope.nextCursor && !scope.audit;
+    if (first) params.set('include', 'turn,approvals,artifacts,queue');
+    try {
+      const page = await api('/v1/workspaces/default/turns/' + encodeURIComponent(scope.turnId) + '/trace?' + params);
+      if (version !== state.trace.version || !state.trace.open) return;
+      scope.items.push(...page.items); scope.nextCursor = page.next_cursor; scope.loaded = true;
+      if (first) {
+        scope.audit = { approvals: page.approvals ?? [], artifacts: page.artifacts ?? [], truncated: page.artifacts_truncated === true,
+          queueWaits: page.queue_waits ?? [] };
+        const entry = state.trace.turns.find((candidate) => candidate.scope === scope);
+        if (entry && page.turn) entry.turn = page.turn;
+      }
+      if (!state.trace.selected && !scope.delegationId && scope.items.length) state.trace.selected = { item: scope.items[0], scope };
+    } catch (error) {
+      if (version !== state.trace.version || !state.trace.open) return;
+      if (retry && error.status === 410) {
+        scope.items = []; scope.nextCursor = null; scope.loaded = false; scope.audit = null; scope.children.clear(); scope.collapsed.clear();
+        state.trace.selected = null;
+        scope.loading = false; return loadTracePage(scope, false);
+      }
+      scope.error = 'Failed to load trace: ' + error.message;
+    } finally { if (version === state.trace.version) { scope.loading = false; renderTrace(); } }
+  }
+  async function loadTraceTurn(id) {
+    const trace = state.trace; const version = ++trace.version;
+    setTraceOffline(null);
+    trace.turnId = null; trace.turns = []; trace.selected = null; trace.status = 'Checking turn…'; renderTrace();
+    const fetchTurn = (turnId) => api('/v1/workspaces/default/turns/' + encodeURIComponent(turnId));
+    try {
+      const turn = await fetchTurn(id);
+      if (version !== trace.version || !trace.open) return;
+      if (state.threadId && turn.thread_id !== state.threadId) throw new Error('this turn does not belong to the current thread');
+      state.threadId = turn.thread_id;
+      const ids = await threadTurnIds(turn.thread_id);
+      if (version !== trace.version || !trace.open) return;
+      state.threadTurns = ids;
+      const others = await Promise.allSettled(ids.filter((other) => other !== id).map(fetchTurn));
+      if (version !== trace.version || !trace.open) return;
+      const found = others.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+      const turns = [turn, ...found].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+      trace.turnId = turn.id; trace.turns = turns.map((item) => ({ turn: item, scope: traceScope(null, item.id) }));
+      const missing = others.length - found.length;
+      trace.status = 'Thread ' + turn.thread_id.slice(0, 8) + ' · ' + turns.length + (turns.length === 1 ? ' turn' : ' turns') + (missing ? ' · ' + missing + ' unavailable' : '');
+      $('traceId').value = turn.id; renderTraceTurns();
+      for (const { scope } of trace.turns) void loadTracePage(scope);
+    } catch (error) { if (version === trace.version) { trace.status = 'Cannot open trace: ' + error.message; renderTrace(); } }
+  }
+  const TRACE_EXPORT_FORMAT = 'superclaw-trajectory';
+  function traceIoStatus(text, error = false) { const node = $('traceIoStatus'); node.textContent = text; node.className = 'hint' + (error ? ' error' : ''); node.title = text; }
+  function setTraceOffline(file) {
+    state.trace.offline = file;
+    const badge = $('traceOffline'); badge.hidden = !file; badge.title = file ? file.name : '';
+    $('traceRefresh').disabled = !!file;
+  }
+  // Every page of one scope; children are fetched depth-first so the export is a complete tree.
+  async function fetchTraceTree(turnId, delegationId, job) {
+    let items = [], cursor = null, restarted = false;
+    for (;;) {
+      const query = new URLSearchParams({ limit: '100' });
+      if (delegationId) query.set('delegation_id', delegationId);
+      if (cursor) query.set('cursor', cursor);
+      let page;
+      try { page = await api('/v1/workspaces/default/turns/' + encodeURIComponent(turnId) + '/trace?' + query); }
+      catch (error) {
+        if (error.status === 410 && !restarted) { job.count -= items.length; items = []; cursor = null; restarted = true; continue; }
+        throw error;
+      }
+      if (job.cancelled) throw new Error('cancelled');
+      items.push(...page.items); job.count += page.items.length; job.progress();
+      cursor = page.next_cursor; if (!cursor) break;
+    }
+    const tree = [];
+    for (const item of items) {
+      tree.push(item.role === 'delegation' ? { ...item, children: await fetchTraceTree(turnId, item.delegation_id, job) } : item);
+    }
+    return tree;
+  }
+  function downloadTraceJson(doc, name) {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a'); link.href = url; link.download = name; link.click();
+    setTimeout(() => { URL.revokeObjectURL(url); }, 1000);
+  }
+  function traceExportName(threadId, exportedAt) {
+    return 'trajectory-' + threadId.slice(0, 8) + '-' + new Date(exportedAt).toLocaleString('sv-SE', { hour12: false }).replace(/[-:]/g, '').replace(' ', '-') + '.json';
+  }
+  async function exportTrace() {
+    const trace = state.trace, button = $('traceExport');
+    if (trace.export) { trace.export.cancelled = true; return; }
+    if (trace.offline) { downloadTraceJson(trace.offline.doc, trace.offline.name); traceIoStatus('Downloaded ' + trace.offline.name); return; }
+    if (!trace.turns.length) return;
+    const version = trace.version, turns = trace.turns.map((entry) => entry.turn);
+    const audits = trace.turns.map((entry) => entry.scope.audit);
+    const job = trace.export = { cancelled: false, count: 0, progress() { button.textContent = 'Cancel · ' + job.count; } };
+    job.progress(); traceIoStatus('Fetching all pages and child delegations…');
+    try {
+      const exported = [];
+      for (const [index, turn] of turns.entries()) {
+        const audit = audits[index];
+        exported.push({ turn, items: await fetchTraceTree(turn.id, null, job),
+          ...(audit ? { approvals: audit.approvals, artifacts: audit.artifacts, ...(audit.truncated ? { artifacts_truncated: true } : {}) } : {}) });
+      }
+      if (version !== trace.version) throw new Error('cancelled');
+      const exportedAt = new Date().toISOString(), threadId = turns[0].thread_id;
+      const doc = { format: TRACE_EXPORT_FORMAT, version: 2, exported_at: exportedAt, thread_id: threadId, item_count: job.count, turns: exported };
+      const name = traceExportName(threadId, exportedAt);
+      downloadTraceJson(doc, name);
+      traceIoStatus('Exported ' + turns.length + (turns.length === 1 ? ' turn, ' : ' turns, ') + job.count + ' records' + (turns.some((turn) => turn.status === 'running' || turn.status === 'accepted') ? ' (a turn was still running)' : ''));
+    } catch (error) {
+      traceIoStatus(error.message === 'cancelled' ? 'Export cancelled' : 'Export failed: ' + error.message, error.message !== 'cancelled');
+    } finally { trace.export = null; button.textContent = 'Export'; }
+  }
+  const TRACE_ROLES = new Set(['user', 'assistant', 'tool', 'delegation']);
+  const validTraceTime = (value) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(value) && Number.isFinite(Date.parse(value));
+  function validTraceItems(items) {
+    return Array.isArray(items) && items.every((item) => item && typeof item === 'object' && TRACE_ROLES.has(item.role) &&
+      typeof item.message_id === 'string' && validTraceTime(item.created_at) &&
+      (item.started_at === null || validTraceTime(item.started_at)) && (item.finished_at === null || validTraceTime(item.finished_at)) &&
+      (item.role !== 'delegation' || (typeof item.delegation_id === 'string' && (item.children === undefined || validTraceItems(item.children)))));
+  }
+  function parseTraceExport(text) {
+    let doc;
+    try { doc = JSON.parse(text); } catch { throw new Error('not valid JSON'); }
+    if (!doc || doc.format !== TRACE_EXPORT_FORMAT) throw new Error('not a trajectory export');
+    if (doc.version !== 1 && doc.version !== 2) throw new Error('unsupported export version ' + doc.version);
+    const turns = doc.version === 1 ? [{ turn: doc.turn, items: doc.items }] : doc.turns;
+    if (!Array.isArray(turns) || !turns.length || !turns.every((entry) => entry?.turn && typeof entry.turn.id === 'string' && validTraceItems(entry.items))) throw new Error('export is malformed');
+    return { doc, turns };
+  }
+  function traceScopeFromExport(items, delegationId = null, turnId = null) {
+    const scope = traceScope(delegationId, turnId); scope.loaded = true;
+    for (const { children, ...item } of items) {
+      scope.items.push(item);
+      if (item.role === 'delegation') { scope.children.set(item.delegation_id, traceScopeFromExport(children || [], item.delegation_id, turnId)); scope.collapsed.add(item.delegation_id); }
+    }
+    return scope;
+  }
+  function openTraceExport(text, name) {
+    let parsed;
+    try { parsed = parseTraceExport(text); } catch (error) { traceIoStatus('Cannot open ' + name + ': ' + error.message, true); return; }
+    const trace = state.trace; trace.version++;
+    if (trace.export) trace.export.cancelled = true;
+    setTraceOffline({ doc: parsed.doc, name });
+    trace.turns = parsed.turns.map(({ turn, items, approvals, artifacts, artifacts_truncated }) => {
+      const scope = traceScopeFromExport(items, null, turn.id);
+      if (Array.isArray(approvals) || Array.isArray(artifacts)) scope.audit = { approvals: approvals ?? [], artifacts: artifacts ?? [], truncated: artifacts_truncated === true };
+      return { turn, scope };
+    });
+    trace.turnId = trace.turns.at(-1).turn.id; trace.selected = null;
+    trace.status = 'Offline · ' + name + ' · exported ' + traceTime(Date.parse(parsed.doc.exported_at)) + ' · ' + trace.turns.length + (trace.turns.length === 1 ? ' turn' : ' turns');
+    const first = trace.turns.find((entry) => entry.scope.items.length);
+    if (first) trace.selected = { item: first.scope.items[0], scope: first.scope };
+    $('traceId').value = trace.turnId; $('traceLedger').scrollTop = 0;
+    traceIoStatus('Opened ' + name); renderTrace();
+  }
+  async function readTraceFile(file) {
+    if (file) openTraceExport(await file.text(), file.name);
+  }
+  // Return to chat in this tab with the thread shown here; the chat page opens it on load.
+  function chatUrl(threadId) {
+    return '/' + (threadId ? '?' + new URLSearchParams({ thread_id: threadId }) : '');
+  }
+  $('traceTurns').onchange = () => { $('traceId').value = $('traceTurns').value; };
+  $('chatLink').onclick = (event) => { event.currentTarget.href = chatUrl(state.threadId); };
+  $('traceForm').onsubmit = (event) => { event.preventDefault(); const id = $('traceId').value.trim() || $('traceTurns').value; if (id) void loadTraceTurn(id); };
+  $('traceRefresh').onclick = () => { if (state.trace.turnId) void loadTraceTurn(state.trace.turnId); };
+  $('traceExport').onclick = () => { void exportTrace(); };
+  $('traceImport').onclick = () => { $('traceFile').click(); };
+  $('traceFile').onchange = () => { const file = $('traceFile').files[0]; $('traceFile').value = ''; void readTraceFile(file); };
+  document.ondragover = (event) => { event.preventDefault(); document.body.classList.add('dragging'); };
+  document.ondragleave = (event) => { if (!event.relatedTarget) document.body.classList.remove('dragging'); };
+  document.ondrop = (event) => { event.preventDefault(); document.body.classList.remove('dragging'); void readTraceFile(event.dataTransfer?.files[0]); };
+  $('traceSearch').oninput = () => { state.trace.query = $('traceSearch').value; $('traceLedger').scrollTop = 0; renderTrace(); };
+  $('tracePrev').onclick = () => { navigateTraceMatch(-1); };
+  $('traceNext').onclick = () => { navigateTraceMatch(1); };
+  $('traceSearch').onkeydown = (event) => { if (event.key === 'Enter') { event.preventDefault(); navigateTraceMatch(event.shiftKey ? -1 : 1); } };
+  $('traceLedger').onkeydown = (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); navigateTraceRow(event.key === 'ArrowDown' ? 1 : -1); }
+  };
+  $('traceLedger').onscroll = () => {
+    if (state.trace.frame) return;
+    state.trace.frame = requestAnimationFrame(() => { state.trace.frame = null; if (state.trace.open) renderTraceLedger(); });
+  };
+  renderTraceTurns(); renderTrace();
+  (async () => {
+    let initialTurn = params.get('turn_id');
+    if (!initialTurn && state.threadId) {
+      try { initialTurn = (await threadTurnIds(state.threadId))[0]; }
+      catch (error) { state.trace.status = 'Cannot read thread history: ' + error.message; renderTrace(); return; }
+    }
+    if (initialTurn) void loadTraceTurn(initialTurn);
+  })();
+</script>
+</body>
+</html>

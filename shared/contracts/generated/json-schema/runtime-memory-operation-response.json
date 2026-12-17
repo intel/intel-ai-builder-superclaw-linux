@@ -1,0 +1,73 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-memory-operation-response",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "add",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[1-9]\\d*$",
+          "type": "string"
+        },
+        "undelivered": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "note_id",
+        "undelivered"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "replace",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[1-9]\\d*$",
+          "type": "string"
+        },
+        "undelivered": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "note_id",
+        "undelivered"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "remove",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[1-9]\\d*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "note_id"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeMemoryOperationResponse"
+}

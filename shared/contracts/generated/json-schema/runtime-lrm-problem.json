@@ -1,0 +1,96 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-lrm-problem",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "detail": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "expired_groups": {
+      "description": "Only on turn replay_unavailable when the default window is available: optional groups whose replay expired. Retry with these groups removed; restore durable references from history.",
+      "items": {
+        "enum": [
+          "reasoning",
+          "activity",
+          "artifacts",
+          "citations",
+          "sources"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "request_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "maximum": 599,
+      "minimum": 400,
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "urn:superclaw:unauthorized",
+        "urn:superclaw:rate_limited",
+        "urn:superclaw:not_ready",
+        "urn:superclaw:internal",
+        "urn:superclaw:lrm_unavailable",
+        "urn:superclaw:lrm_timeout",
+        "urn:superclaw:lrm_invalid_response",
+        "urn:superclaw:model_settings_unavailable",
+        "urn:superclaw:not_found",
+        "urn:superclaw:method_not_allowed",
+        "urn:superclaw:payload_too_large",
+        "urn:superclaw:invalid_request",
+        "urn:superclaw:storage_unavailable",
+        "urn:superclaw:service_stopping",
+        "urn:superclaw:internal_error",
+        "urn:superclaw:upstream_not_found",
+        "urn:superclaw:upstream_managed_by_deployment",
+        "urn:superclaw:catalog_provider_reserved",
+        "urn:superclaw:key_managed_by_deployment",
+        "urn:superclaw:credentials_unavailable",
+        "urn:superclaw:api_key_required",
+        "urn:superclaw:upstream_probe_failed",
+        "urn:superclaw:upstream_auth",
+        "urn:superclaw:upstream_rate_limited",
+        "urn:superclaw:upstream_model_unavailable",
+        "urn:superclaw:upstream_timeout",
+        "urn:superclaw:upstream_rejected",
+        "urn:superclaw:upstream_unavailable",
+        "urn:superclaw:upstream_invalid_response",
+        "urn:superclaw:local_model_busy",
+        "urn:superclaw:model_not_configured",
+        "urn:superclaw:auto_route_not_configured",
+        "urn:superclaw:provider_not_configured",
+        "urn:superclaw:context_window_unknown",
+        "urn:superclaw:context_window_required",
+        "urn:superclaw:model_not_selectable",
+        "urn:superclaw:model_probe_failed",
+        "urn:superclaw:model_probe_timeout",
+        "urn:superclaw:reasoning_effort_unsupported",
+        "urn:superclaw:auto_route_unavailable",
+        "urn:superclaw:auto_route_failed",
+        "urn:superclaw:context_length_exceeded",
+        "urn:superclaw:context_compaction_exhausted"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "detail",
+    "request_id"
+  ],
+  "title": "RuntimeLrmProblem",
+  "type": "object"
+}

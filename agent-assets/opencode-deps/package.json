@@ -1,0 +1,19 @@
+{
+  "name": "superclaw-opencode-deps",
+  "private": true,
+  "description": "What OpenCode loads for every Product Profile, installed into the image at /opt/opencode-deps: the profile's @opencode-ai/plugin and the npm plugins its opencode.jsonc names.",
+  "dependencies": {
+    "@opencode-ai/plugin": "1.18.25",
+    "@silvia-odwyer/photon-node": "0.3.4",
+    "ignore": "7.0.17"
+  },
+  "overrides": {
+    "@opencode-ai/sdk@1.18.25": {
+      "cross-spawn": "7.1.2"
+    },
+    "effect": {
+      ".": "4.0.0-beta.103",
+      "toml": "5.0.1"
+    }
+  }
+}

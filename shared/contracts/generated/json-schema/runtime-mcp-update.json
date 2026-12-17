@@ -1,0 +1,47 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-mcp-update",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "headers": {
+      "additionalProperties": {
+        "maxLength": 16384,
+        "pattern": "^[\\t\\x20-\\x7e]*$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "oauth": {
+      "const": false,
+      "type": "boolean"
+    },
+    "timeout": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    },
+    "type": {
+      "const": "remote",
+      "type": "string"
+    },
+    "url": {
+      "maxLength": 4096,
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "url"
+  ],
+  "title": "RuntimeMcpUpdate",
+  "type": "object"
+}

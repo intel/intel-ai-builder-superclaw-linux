@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+MOCK_PRO_WORKER_PROMPT: This is a test-only subagent loaded from a pro prompt file.

@@ -1,0 +1,100 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-problem",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "detail": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "expired_groups": {
+      "description": "Only on turn replay_unavailable when the default window is available: optional groups whose replay expired. Retry with these groups removed; restore durable references from history.",
+      "items": {
+        "enum": [
+          "reasoning",
+          "activity",
+          "artifacts",
+          "citations",
+          "sources"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "request_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "maximum": 599,
+      "minimum": 400,
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "urn:superclaw:invalid_request",
+        "urn:superclaw:invalid_cursor",
+        "urn:superclaw:path_invalid",
+        "urn:superclaw:path_reserved",
+        "urn:superclaw:read_only",
+        "urn:superclaw:extension_protected",
+        "urn:superclaw:extension_invalid",
+        "urn:superclaw:unauthorized",
+        "urn:superclaw:permission_denied",
+        "urn:superclaw:not_found",
+        "urn:superclaw:method_not_allowed",
+        "urn:superclaw:thread_busy",
+        "urn:superclaw:idempotency_mismatch",
+        "urn:superclaw:result_not_ready",
+        "urn:superclaw:result_unavailable",
+        "urn:superclaw:approval_closed",
+        "urn:superclaw:approval_busy",
+        "urn:superclaw:question_closed",
+        "urn:superclaw:question_busy",
+        "urn:superclaw:schedule_limit_reached",
+        "urn:superclaw:schedule_running",
+        "urn:superclaw:reload_busy",
+        "urn:superclaw:is_directory",
+        "urn:superclaw:not_directory",
+        "urn:superclaw:already_exists",
+        "urn:superclaw:not_empty",
+        "urn:superclaw:replay_unavailable",
+        "urn:superclaw:history_cursor_unavailable",
+        "urn:superclaw:trace_cursor_unavailable",
+        "urn:superclaw:trace_unavailable",
+        "urn:superclaw:attachment_too_large",
+        "urn:superclaw:payload_too_large",
+        "urn:superclaw:schedule_invalid",
+        "urn:superclaw:question_answer_invalid",
+        "urn:superclaw:attachment_not_found",
+        "urn:superclaw:attachment_invalid",
+        "urn:superclaw:internal",
+        "urn:superclaw:upstream_failed",
+        "urn:superclaw:lrm_invalid_response",
+        "urn:superclaw:rate_limited",
+        "urn:superclaw:not_ready",
+        "urn:superclaw:thread_deletion_pending",
+        "urn:superclaw:agent_reloading",
+        "urn:superclaw:reload_unavailable",
+        "urn:superclaw:model_settings_unavailable",
+        "urn:superclaw:lrm_unavailable",
+        "urn:superclaw:lrm_timeout"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "detail",
+    "request_id"
+  ],
+  "title": "RuntimeProblem",
+  "type": "object"
+}

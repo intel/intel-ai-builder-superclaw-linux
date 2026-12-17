@@ -1,0 +1,15 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-directory-create-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "RuntimeDirectoryCreateRequest",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-response-headers",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {},
+  "properties": {
+    "x-lrm-context-version": {
+      "pattern": "^[1-9][0-9]*$",
+      "type": "string"
+    },
+    "x-lrm-context-window": {
+      "pattern": "^[1-9][0-9]*$",
+      "type": "string"
+    },
+    "x-lrm-prompt-tokens": {
+      "pattern": "^[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "x-lrm-prompt-tokens",
+    "x-lrm-context-window",
+    "x-lrm-context-version"
+  ],
+  "title": "LrmResponseHeaders",
+  "type": "object"
+}

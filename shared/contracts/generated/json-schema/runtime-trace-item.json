@@ -1,0 +1,1530 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-trace-item",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "role": {
+          "const": "user",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "message_id",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "text"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "call_error": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "description": "Turn failure handling groups (not exact equivalence or blanket retry rules): context: context_exceeded, context_length_exceeded, context_compaction_exhausted (reduce context, start a new thread or select a larger window); configuration/routing: model_unavailable, model_not_configured, auto_route_not_configured, provider_not_configured, credentials_unavailable, context_window_unknown, auto_route_unavailable, auto_route_failed (refresh settings and repair the specific dependency); upstream: upstream_auth, upstream_rate_limited, upstream_model_unavailable, upstream_timeout, upstream_rejected, upstream_unavailable, upstream_invalid_response (fix credentials/model/request errors; retry transient failures deliberately, considering partial side effects); local model capacity: local_model_busy (no free slot on the local model service within the total queue wait, including the agent's retries; the request was not sent, retry later); LRM service/request: storage_unavailable, service_stopping, invalid_request, internal_error. On a Turn, invalid_request means LRM rejected the agent's inference request, not Runtime's POST /turns; internal_error belongs to LRM, internal to Runtime. schedule_time_invalid: a submitted schedule time exceeded a schedule limit and the turn stopped; earlier operations in the turn remain effective (do not replay automatically; check the schedule list before asking again). Only the explicit LRM data-plane subset is included. Branch on code, never message.",
+                  "enum": [
+                    "context_exceeded",
+                    "generation_budget_exceeded",
+                    "model_unavailable",
+                    "agent_unavailable",
+                    "interrupted",
+                    "execution_failed",
+                    "timeout",
+                    "memory_unavailable",
+                    "schedule_time_invalid",
+                    "internal",
+                    "invalid_request",
+                    "storage_unavailable",
+                    "service_stopping",
+                    "internal_error",
+                    "credentials_unavailable",
+                    "upstream_auth",
+                    "upstream_rate_limited",
+                    "upstream_model_unavailable",
+                    "upstream_timeout",
+                    "upstream_rejected",
+                    "upstream_unavailable",
+                    "upstream_invalid_response",
+                    "local_model_busy",
+                    "model_not_configured",
+                    "auto_route_not_configured",
+                    "provider_not_configured",
+                    "context_window_unknown",
+                    "auto_route_unavailable",
+                    "auto_route_failed",
+                    "context_length_exceeded",
+                    "context_compaction_exhausted"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The error the model call ended with, with a turn error code and redacted message; null when it ended without one."
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+          "type": "string"
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_output_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Milliseconds from when the agent started this step to its first text or reasoning output. Not the upstream's time to first byte: it includes request preparation, LRM routing and any local model queue wait. Null when the step produced neither."
+        },
+        "message_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "provider_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "model_default",
+                "off",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The reasoning effort the turn requested for this call; null when it requested none and the model's saved default applied."
+        },
+        "role": {
+          "const": "assistant",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cache_read": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "cache_write": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "input": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "output": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reasoning": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "input",
+                "output",
+                "reasoning",
+                "cache_read",
+                "cache_write"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "message_id",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "model",
+        "tokens",
+        "finish_reason",
+        "call_error",
+        "reasoning_effort",
+        "first_output_ms",
+        "text"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "a2ui": {
+          "description": "Optional complete immutable display snapshot, identified by surfaceId. Render when present; show output if rendering is unsupported or fails.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "createSurface": {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogId": {
+                    "const": "urn:superclaw:a2ui:catalog:v1",
+                    "type": "string"
+                  },
+                  "components": {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "component": {
+                              "const": "Text",
+                              "type": "string"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            },
+                            "text": {
+                              "maxLength": 4000,
+                              "type": "string"
+                            },
+                            "variant": {
+                              "enum": [
+                                "caption",
+                                "body"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "text"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "component": {
+                              "const": "Image",
+                              "type": "string"
+                            },
+                            "description": {
+                              "maxLength": 500,
+                              "type": "string"
+                            },
+                            "fit": {
+                              "enum": [
+                                "contain",
+                                "cover",
+                                "fill",
+                                "none",
+                                "scaleDown"
+                              ],
+                              "type": "string"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            },
+                            "url": {
+                              "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+                              "type": "string"
+                            },
+                            "variant": {
+                              "enum": [
+                                "icon",
+                                "avatar",
+                                "smallFeature",
+                                "mediumFeature",
+                                "largeFeature",
+                                "header"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "url"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "children": {
+                              "items": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "component": {
+                              "const": "Column",
+                              "type": "string"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "children"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "child": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            },
+                            "component": {
+                              "const": "Card",
+                              "type": "string"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "child"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "children": {
+                              "items": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                "type": "string"
+                              },
+                              "maxItems": 20,
+                              "minItems": 1,
+                              "type": "array"
+                            },
+                            "component": {
+                              "const": "Carousel",
+                              "type": "string"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "children"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "actions": {
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "fields": {
+                                        "items": {
+                                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                          "type": "string"
+                                        },
+                                        "maxItems": 0,
+                                        "type": "array"
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      },
+                                      "mode": {
+                                        "const": "local",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "label",
+                                      "mode",
+                                      "fields"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "fields": {
+                                        "items": {
+                                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                          "type": "string"
+                                        },
+                                        "maxItems": 16,
+                                        "type": "array"
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      },
+                                      "mode": {
+                                        "const": "new_turn",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "label",
+                                      "mode",
+                                      "fields"
+                                    ],
+                                    "type": "object"
+                                  }
+                                ]
+                              },
+                              "maxItems": 4,
+                              "minItems": 1,
+                              "type": "array"
+                            },
+                            "component": {
+                              "const": "Form",
+                              "type": "string"
+                            },
+                            "fields": {
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "key": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "kind": {
+                                        "const": "readonly",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "pattern": "^[\\s\\S]{0,4000}$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "kind",
+                                      "value"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "key": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "kind": {
+                                        "const": "text",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "pattern": "^[\\s\\S]{0,4000}$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "kind",
+                                      "value"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "key": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "kind": {
+                                        "const": "select",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      },
+                                      "options": {
+                                        "items": {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label",
+                                            "value"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        "maxItems": 32,
+                                        "minItems": 1,
+                                        "type": "array"
+                                      },
+                                      "value": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "kind",
+                                      "value",
+                                      "options"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "items": {
+                                        "items": {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "id": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "label": {
+                                              "pattern": "^[\\s\\S]{1,120}$",
+                                              "type": "string"
+                                            },
+                                            "preview": {
+                                              "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "label"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        "maxItems": 20,
+                                        "minItems": 1,
+                                        "type": "array"
+                                      },
+                                      "key": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "kind": {
+                                        "const": "imageSelection",
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "pattern": "^[\\s\\S]{1,120}$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "kind",
+                                      "items"
+                                    ],
+                                    "type": "object"
+                                  }
+                                ]
+                              },
+                              "maxItems": 16,
+                              "minItems": 1,
+                              "type": "array"
+                            },
+                            "id": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "component",
+                            "fields",
+                            "actions"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "maxItems": 64,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "surfaceId": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "surfaceId",
+                  "catalogId",
+                  "components"
+                ],
+                "type": "object"
+              },
+              "version": {
+                "const": "1.0",
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "createSurface"
+            ],
+            "type": "object"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "call_error": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "description": "Turn failure handling groups (not exact equivalence or blanket retry rules): context: context_exceeded, context_length_exceeded, context_compaction_exhausted (reduce context, start a new thread or select a larger window); configuration/routing: model_unavailable, model_not_configured, auto_route_not_configured, provider_not_configured, credentials_unavailable, context_window_unknown, auto_route_unavailable, auto_route_failed (refresh settings and repair the specific dependency); upstream: upstream_auth, upstream_rate_limited, upstream_model_unavailable, upstream_timeout, upstream_rejected, upstream_unavailable, upstream_invalid_response (fix credentials/model/request errors; retry transient failures deliberately, considering partial side effects); local model capacity: local_model_busy (no free slot on the local model service within the total queue wait, including the agent's retries; the request was not sent, retry later); LRM service/request: storage_unavailable, service_stopping, invalid_request, internal_error. On a Turn, invalid_request means LRM rejected the agent's inference request, not Runtime's POST /turns; internal_error belongs to LRM, internal to Runtime. schedule_time_invalid: a submitted schedule time exceeded a schedule limit and the turn stopped; earlier operations in the turn remain effective (do not replay automatically; check the schedule list before asking again). Only the explicit LRM data-plane subset is included. Branch on code, never message.",
+                  "enum": [
+                    "context_exceeded",
+                    "generation_budget_exceeded",
+                    "model_unavailable",
+                    "agent_unavailable",
+                    "interrupted",
+                    "execution_failed",
+                    "timeout",
+                    "memory_unavailable",
+                    "schedule_time_invalid",
+                    "internal",
+                    "invalid_request",
+                    "storage_unavailable",
+                    "service_stopping",
+                    "internal_error",
+                    "credentials_unavailable",
+                    "upstream_auth",
+                    "upstream_rate_limited",
+                    "upstream_model_unavailable",
+                    "upstream_timeout",
+                    "upstream_rejected",
+                    "upstream_unavailable",
+                    "upstream_invalid_response",
+                    "local_model_busy",
+                    "model_not_configured",
+                    "auto_route_not_configured",
+                    "provider_not_configured",
+                    "context_window_unknown",
+                    "auto_route_unavailable",
+                    "auto_route_failed",
+                    "context_length_exceeded",
+                    "context_compaction_exhausted"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The error the model call ended with, with a turn error code and redacted message; null when it ended without one."
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+          "type": "string"
+        },
+        "error_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "interrupted",
+                "denied",
+                "invalid_input",
+                "failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the call failed: denied (an approval was denied or expired), interrupted (stopped before it finished), invalid_input (its arguments did not match the tool's schema) or failed; null unless status is error."
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_output_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Milliseconds from when the agent started this step to its first text or reasoning output. Not the upstream's time to first byte: it includes request preparation, LRM routing and any local model queue wait. Null when the step produced neither."
+        },
+        "image_assets": {
+          "description": "Optional immutable metadata for customer UUID images referenced by this tool's A2UI. IDs are unique and match Image.url exactly. Partial coverage is allowed; omit when unavailable. HTTP(S) and workspace images need no asset metadata. primary_date and llm_summary retain their upstream meaning; they are not necessarily capture time or verified facts.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset_type": {
+                "const": "IMAGE",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 36,
+                "minLength": 36,
+                "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+                "type": "string"
+              },
+              "llm_summary": {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              "mime_type": {
+                "maxLength": 100,
+                "pattern": "^image\\/[A-Za-z0-9.+-]+$",
+                "type": "string"
+              },
+              "original_filename": {
+                "maxLength": 500,
+                "type": "string"
+              },
+              "primary_date": {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "asset_type"
+            ],
+            "type": "object"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "input": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "provider_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "type": "string"
+        },
+        "output_truncated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether output is a shortened form of what the tool returned; null when not reported."
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "model_default",
+                "off",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The reasoning effort the turn requested for this call; null when it requested none and the model's saved default applied."
+        },
+        "role": {
+          "const": "tool",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "ok",
+            "error"
+          ],
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cache_read": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "cache_write": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "input": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "output": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reasoning": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "input",
+                "output",
+                "reasoning",
+                "cache_read",
+                "cache_write"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool": {
+          "type": "string"
+        },
+        "tool_call_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "message_id",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "model",
+        "tokens",
+        "finish_reason",
+        "call_error",
+        "reasoning_effort",
+        "first_output_ms",
+        "tool_call_id",
+        "status",
+        "input",
+        "error_kind",
+        "tool",
+        "output",
+        "output_truncated"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "call_error": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "description": "Turn failure handling groups (not exact equivalence or blanket retry rules): context: context_exceeded, context_length_exceeded, context_compaction_exhausted (reduce context, start a new thread or select a larger window); configuration/routing: model_unavailable, model_not_configured, auto_route_not_configured, provider_not_configured, credentials_unavailable, context_window_unknown, auto_route_unavailable, auto_route_failed (refresh settings and repair the specific dependency); upstream: upstream_auth, upstream_rate_limited, upstream_model_unavailable, upstream_timeout, upstream_rejected, upstream_unavailable, upstream_invalid_response (fix credentials/model/request errors; retry transient failures deliberately, considering partial side effects); local model capacity: local_model_busy (no free slot on the local model service within the total queue wait, including the agent's retries; the request was not sent, retry later); LRM service/request: storage_unavailable, service_stopping, invalid_request, internal_error. On a Turn, invalid_request means LRM rejected the agent's inference request, not Runtime's POST /turns; internal_error belongs to LRM, internal to Runtime. schedule_time_invalid: a submitted schedule time exceeded a schedule limit and the turn stopped; earlier operations in the turn remain effective (do not replay automatically; check the schedule list before asking again). Only the explicit LRM data-plane subset is included. Branch on code, never message.",
+                  "enum": [
+                    "context_exceeded",
+                    "generation_budget_exceeded",
+                    "model_unavailable",
+                    "agent_unavailable",
+                    "interrupted",
+                    "execution_failed",
+                    "timeout",
+                    "memory_unavailable",
+                    "schedule_time_invalid",
+                    "internal",
+                    "invalid_request",
+                    "storage_unavailable",
+                    "service_stopping",
+                    "internal_error",
+                    "credentials_unavailable",
+                    "upstream_auth",
+                    "upstream_rate_limited",
+                    "upstream_model_unavailable",
+                    "upstream_timeout",
+                    "upstream_rejected",
+                    "upstream_unavailable",
+                    "upstream_invalid_response",
+                    "local_model_busy",
+                    "model_not_configured",
+                    "auto_route_not_configured",
+                    "provider_not_configured",
+                    "context_window_unknown",
+                    "auto_route_unavailable",
+                    "auto_route_failed",
+                    "context_length_exceeded",
+                    "context_compaction_exhausted"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The error the model call ended with, with a turn error code and redacted message; null when it ended without one."
+        },
+        "child_error": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "description": "Turn failure handling groups (not exact equivalence or blanket retry rules): context: context_exceeded, context_length_exceeded, context_compaction_exhausted (reduce context, start a new thread or select a larger window); configuration/routing: model_unavailable, model_not_configured, auto_route_not_configured, provider_not_configured, credentials_unavailable, context_window_unknown, auto_route_unavailable, auto_route_failed (refresh settings and repair the specific dependency); upstream: upstream_auth, upstream_rate_limited, upstream_model_unavailable, upstream_timeout, upstream_rejected, upstream_unavailable, upstream_invalid_response (fix credentials/model/request errors; retry transient failures deliberately, considering partial side effects); local model capacity: local_model_busy (no free slot on the local model service within the total queue wait, including the agent's retries; the request was not sent, retry later); LRM service/request: storage_unavailable, service_stopping, invalid_request, internal_error. On a Turn, invalid_request means LRM rejected the agent's inference request, not Runtime's POST /turns; internal_error belongs to LRM, internal to Runtime. schedule_time_invalid: a submitted schedule time exceeded a schedule limit and the turn stopped; earlier operations in the turn remain effective (do not replay automatically; check the schedule list before asking again). Only the explicit LRM data-plane subset is included. Branch on code, never message.",
+                  "enum": [
+                    "context_exceeded",
+                    "generation_budget_exceeded",
+                    "model_unavailable",
+                    "agent_unavailable",
+                    "interrupted",
+                    "execution_failed",
+                    "timeout",
+                    "memory_unavailable",
+                    "schedule_time_invalid",
+                    "internal",
+                    "invalid_request",
+                    "storage_unavailable",
+                    "service_stopping",
+                    "internal_error",
+                    "credentials_unavailable",
+                    "upstream_auth",
+                    "upstream_rate_limited",
+                    "upstream_model_unavailable",
+                    "upstream_timeout",
+                    "upstream_rejected",
+                    "upstream_unavailable",
+                    "upstream_invalid_response",
+                    "local_model_busy",
+                    "model_not_configured",
+                    "auto_route_not_configured",
+                    "provider_not_configured",
+                    "context_window_unknown",
+                    "auto_route_unavailable",
+                    "auto_route_failed",
+                    "context_length_exceeded",
+                    "context_compaction_exhausted"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The child's last call error when child_status is failed or cancelled; null otherwise."
+        },
+        "child_ref": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "child_status": {
+          "description": "The child's own state for this delegation, from its last model call in the delegation: running only while the turn and the call run; unknown when the child did not finish, its messages for this delegation lie beyond the read limit, or its session no longer exists; any other failure to read the child fails the page with 502 upstream_failed. Independent of the delegation call's status.",
+          "enum": [
+            "unknown",
+            "running",
+            "completed",
+            "failed",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "child_tokens": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cache_read": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "cache_write": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "input": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "output": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reasoning": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "input",
+                "output",
+                "reasoning",
+                "cache_read",
+                "cache_write",
+                "complete"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The child's own model calls in this delegation, summed, without the delegations it started; null when it made none or they could not all be read."
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+          "type": "string"
+        },
+        "delegation_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "error_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "interrupted",
+                "denied",
+                "invalid_input",
+                "failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the call failed: denied (an approval was denied or expired), interrupted (stopped before it finished), invalid_input (its arguments did not match the tool's schema) or failed; null unless status is error."
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_output_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Milliseconds from when the agent started this step to its first text or reasoning output. Not the upstream's time to first byte: it includes request preparation, LRM routing and any local model queue wait. Null when the step produced neither."
+        },
+        "input": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "provider_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "model_default",
+                "off",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The reasoning effort the turn requested for this call; null when it requested none and the model's saved default applied."
+        },
+        "role": {
+          "const": "delegation",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "ok",
+            "error"
+          ],
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cache_read": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "cache_write": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "input": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "output": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reasoning": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "input",
+                "output",
+                "reasoning",
+                "cache_read",
+                "cache_write"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool_call_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "message_id",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "model",
+        "tokens",
+        "finish_reason",
+        "call_error",
+        "reasoning_effort",
+        "first_output_ms",
+        "tool_call_id",
+        "status",
+        "input",
+        "error_kind",
+        "delegation_id",
+        "child_ref",
+        "summary",
+        "child_status",
+        "child_error",
+        "child_tokens"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeTraceItem"
+}

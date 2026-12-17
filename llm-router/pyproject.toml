@@ -1,0 +1,21 @@
+# uv workspace root for the LRM: one shared `.venv` for all members.
+#
+# This is a *virtual* workspace root (no [project] of its own). Sync the whole
+# workspace with:
+#
+#     uv sync --all-packages
+
+[tool.uv.workspace]
+members = [
+  "llmrouter_manager",
+  "../shared/contracts/generated/python",
+]
+
+[tool.uv]
+# Resolution-level settings are read only from the workspace root; member
+# `[tool.uv]` tables are ignored for locking. Pin security-sensitive transitive
+# HTTP dependencies so a future lock refresh cannot regress below a fix.
+constraint-dependencies = ["starlette>=1.3.1", "aiohttp>=3.14.3", "anyio>=4.14.2", "soupsieve>=2.9.0", "transformers>=5.10.0", "urllib3>=2.8.0", "filelock>=4.2.1"]
+
+[tool.uv.sources]
+superclaw-contracts = { workspace = true }

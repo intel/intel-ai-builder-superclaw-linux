@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Tier 2: applied by check_changed.py to the lines a change touches, never to the whole repository.
+extend = "../../ruff.toml"
+
+[lint]
+extend-select = ["PTH", "T20", "ANN001", "ANN201", "ANN202", "BLE001"]
+
+[lint.extend-per-file-ignores]
+# Signatures are annotated in product code; tests, tooling and research code are exempt.
+"**/test_*.py" = ["ANN", "PTH", "T20"]
+"**/tests/**" = ["ANN", "PTH", "T20"]
+"benchmarks/**" = ["ANN", "PTH", "T20", "BLE001"]
+"deploy/**" = ["ANN", "T20"]
+"agent-assets/**" = ["ANN", "T20"]
+# Entry points and runners report through stdout by design.
+"**/run_*.py" = ["T20"]
+"tests/**" = ["T20"]
+"tools/**" = ["ANN", "T20"]

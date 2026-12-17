@@ -1,0 +1,83 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-model-settings-status",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "effective_revision": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "lrm_unavailable",
+                "lrm_timeout",
+                "lrm_invalid_response",
+                "storage_unavailable",
+                "service_stopping",
+                "model_configuration_not_applied",
+                "model_settings_failed"
+              ],
+              "type": "string"
+            },
+            "message": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "saved_revision": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "enum": [
+        "initializing",
+        "idle",
+        "pending",
+        "applying",
+        "failed",
+        "stopped"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "state",
+    "saved_revision",
+    "effective_revision",
+    "error"
+  ],
+  "title": "RuntimeModelSettingsStatus",
+  "type": "object"
+}

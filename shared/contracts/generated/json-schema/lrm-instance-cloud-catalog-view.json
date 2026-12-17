@@ -1,0 +1,54 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-cloud-catalog-view",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "base_url": {
+            "pattern": "^https?:\\/\\/[^\\s]+$",
+            "type": "string"
+          },
+          "catalog_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "configured": {
+            "type": "boolean"
+          },
+          "display_name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "openai_compatible",
+              "openai_chat",
+              "openai_responses",
+              "bedrock_converse"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalog_id",
+          "display_name",
+          "type",
+          "base_url",
+          "configured"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "title": "LrmInstanceCloudCatalogView",
+  "type": "object"
+}

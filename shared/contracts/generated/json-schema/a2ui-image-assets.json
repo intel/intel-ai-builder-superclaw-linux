@@ -1,0 +1,55 @@
+{
+  "$id": "urn:superclaw:contracts:a2ui-image-assets",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Optional immutable metadata for customer UUID images referenced by this tool's A2UI. IDs are unique and match Image.url exactly. Partial coverage is allowed; omit when unavailable. HTTP(S) and workspace images need no asset metadata. primary_date and llm_summary retain their upstream meaning; they are not necessarily capture time or verified facts.",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "asset_type": {
+        "const": "IMAGE",
+        "type": "string"
+      },
+      "id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+        "type": "string"
+      },
+      "llm_summary": {
+        "maxLength": 4000,
+        "type": "string"
+      },
+      "mime_type": {
+        "maxLength": 100,
+        "pattern": "^image\\/[A-Za-z0-9.+-]+$",
+        "type": "string"
+      },
+      "original_filename": {
+        "maxLength": 500,
+        "type": "string"
+      },
+      "primary_date": {
+        "format": "date-time",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+        "type": "string"
+      },
+      "tags": {
+        "items": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "maxItems": 50,
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "asset_type"
+    ],
+    "type": "object"
+  },
+  "maxItems": 20,
+  "minItems": 1,
+  "title": "A2uiImageAssets",
+  "type": "array"
+}

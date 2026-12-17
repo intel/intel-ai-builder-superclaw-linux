@@ -1,0 +1,25 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-extension-diagnostic",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "reason": {
+      "enum": [
+        "unsupported_name",
+        "unsupported_entry",
+        "unsupported_configuration",
+        "unreadable"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "reason"
+  ],
+  "title": "RuntimeExtensionDiagnostic",
+  "type": "object"
+}

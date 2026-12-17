@@ -1,0 +1,16 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-extension-write",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "reload_required": {
+      "const": true,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reload_required"
+  ],
+  "title": "RuntimeExtensionWrite",
+  "type": "object"
+}

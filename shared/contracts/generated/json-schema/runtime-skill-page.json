@@ -1,0 +1,90 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-skill-page",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "diagnostics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "unsupported_name",
+              "unsupported_entry",
+              "unsupported_configuration",
+              "unreadable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "loaded",
+              "not_loaded"
+            ],
+            "type": "string"
+          },
+          "validation_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "state",
+          "validation_error"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "next_cursor": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "items",
+    "diagnostics",
+    "next_cursor"
+  ],
+  "title": "RuntimeSkillPage",
+  "type": "object"
+}

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="Helvetica, Arial, 'Noto Sans', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+  </defs>
+  <rect width="1600" height="1040" fill="#ffffff"/>
+  <text x="40" y="40" font-size="24" font-weight="700" fill="#0f172a">SuperClaw agent instance architecture</text>
+  <text x="40" y="62" font-size="13" fill="#64748b">One self-contained image serves one agent through the Runtime API; each instance runs its own LRM.</text>
+
+  <!-- instance boundary -->
+  <rect x="250" y="80" width="900" height="780" rx="14" fill="#fffdf7" stroke="#d97706" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="268" y="106" font-size="14" font-weight="700" fill="#b45309">Agent instance: one container, one trust domain, all processes under one non-root identity</text>
+
+  <!-- master key -->
+  <rect x="280" y="130" width="300" height="70" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="430" y="159" font-size="15" font-weight="600" text-anchor="middle" fill="#0f172a">LRM master key file</text>
+  <text x="430" y="181" font-size="12" text-anchor="middle" fill="#64748b">read-only, outside home and workspace</text>
+  <path d="M580,165 H800" stroke="#be123c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="690" y="157" font-size="12" text-anchor="middle" fill="#be123c">encrypts API-set keys</text>
+
+  <!-- LRM -->
+  <rect x="800" y="130" width="320" height="200" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="960" y="160" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">LRM (llm-router)</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="960" y="186">separate process, loopback inference and admin ports</text>
+    <text x="960" y="208">aliases: local-model / cloud-model / auto</text>
+    <text x="960" y="230">routing, model catalog, save-time probes</text>
+    <text x="960" y="252">upstream keys, usage, compaction signals</text>
+    <text x="960" y="274">image (vision) support checks</text>
+    <text x="960" y="306" fill="#047857" font-weight="600">the agent's only model provider</text>
+  </g>
+
+  <!-- Runtime -->
+  <rect x="280" y="380" width="290" height="250" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="425" y="410" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">Runtime</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="425" y="434">HTTP API :8080 (the only exposed port)</text>
+    <text x="425" y="456">service Bearer token verification</text>
+    <text x="425" y="478">threads, turns, approvals, agent questions</text>
+    <text x="425" y="500">files, history, artifacts, citations</text>
+    <text x="425" y="522">scheduled tasks, short-term memory</text>
+    <text x="425" y="544">instance event stream and event log</text>
+    <text x="425" y="566">model settings and /v1/lrm/* facade</text>
+    <text x="425" y="602" fill="#047857" font-weight="600">owns execution state</text>
+  </g>
+
+  <!-- Adapter -->
+  <rect x="610" y="380" width="220" height="250" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="720" y="410" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">Adapter</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="720" y="436">agent-neutral interface</text>
+    <text x="720" y="458">OpenCode process and config</text>
+    <text x="720" y="480">native protocol translation</text>
+    <text x="720" y="502">artifact / source extraction</text>
+    <text x="720" y="524">A2UI snapshot validation</text>
+    <text x="720" y="546">callbacks from agent tools</text>
+    <text x="720" y="568">explicit agent reload</text>
+    <text x="720" y="602" fill="#047857" font-weight="600">owns agent configuration</text>
+  </g>
+
+  <!-- OpenCode -->
+  <rect x="860" y="380" width="260" height="250" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="990" y="410" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">OpenCode + pro profile</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="990" y="436">agent-assets: pinned source + patch</text>
+    <text x="990" y="458">plugins: schedule, memory, UI,</text>
+    <text x="990" y="478">workspace artifacts, MCP resource links</text>
+    <text x="990" y="500">built-in tools, skills, prompts</text>
+    <text x="990" y="522">MCP servers, sub-agents</text>
+    <text x="990" y="544">sees only three model aliases</text>
+  </g>
+
+  <!-- volumes -->
+  <rect x="280" y="710" width="400" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="480" y="738" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Home volume /home/agent</text>
+  <text x="480" y="760" font-size="12.5" text-anchor="middle" fill="#334155">threads, turns, schedules, memory, event log</text>
+  <text x="480" y="780" font-size="12.5" text-anchor="middle" fill="#334155">LRM model configuration, encrypted keys, token file</text>
+  <rect x="720" y="710" width="400" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="920" y="738" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Workspace volume /workspace</text>
+  <text x="920" y="765" font-size="12.5" text-anchor="middle" fill="#334155">agent working files, shared by Runtime file API and agent</text>
+
+  <text x="700" y="838" font-size="12.5" text-anchor="middle" fill="#b45309">Container entry (runtime-main): mounts volumes, starts LRM, Runtime and Adapter, supervises them, exits non-zero on failure</text>
+
+  <!-- customer gateway -->
+  <rect x="40" y="440" width="170" height="130" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="125" y="488" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Customer</text>
+  <text x="125" y="508" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Gateway / backend</text>
+  <text x="125" y="532" font-size="12" text-anchor="middle" fill="#64748b">accounts, permissions,</text>
+  <text x="125" y="548" font-size="12" text-anchor="middle" fill="#64748b">instance orchestration</text>
+
+  <!-- arrows -->
+  <path d="M210,505 H280" stroke="#047857" stroke-width="3" marker-end="url(#g)"/>
+  <text x="245" y="486" font-size="12" font-weight="600" text-anchor="middle" fill="#047857">1</text>
+  <text x="125" y="610" font-size="12" text-anchor="middle" fill="#047857">1 HTTP + SSE via the</text>
+  <text x="125" y="627" font-size="12" text-anchor="middle" fill="#047857">environment's entry,</text>
+  <text x="125" y="644" font-size="12" text-anchor="middle" fill="#047857">with service Bearer</text>
+
+  <path d="M570,505 H610" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M830,505 H860" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="590" y="497" font-size="11" text-anchor="middle" fill="#64748b">turns</text>
+  <text x="845" y="497" font-size="11" text-anchor="middle" fill="#64748b">native</text>
+
+  <!-- Runtime -> LRM facade -->
+  <path d="M400,380 V260 H800" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="600" y="252" font-size="12" text-anchor="middle" fill="#64748b">model settings, /v1/lrm/*</text>
+
+  <!-- OpenCode -> LRM -->
+  <path d="M990,380 V330" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1005" y="360" font-size="12" fill="#64748b">2 loopback inference</text>
+
+  <!-- state -->
+  <path d="M425,630 V710" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="437" y="676" font-size="12" fill="#64748b">state</text>
+  <path d="M530,630 V670 H820 V710" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="680" y="664" font-size="12" text-anchor="middle" fill="#64748b">file API</text>
+  <path d="M990,630 V710" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1002" y="676" font-size="12" fill="#64748b">agent files</text>
+
+  <!-- egress -->
+  <rect x="1185" y="80" width="80" height="540" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 4"/>
+  <text transform="translate(1232,350) rotate(-90)" font-size="13" font-weight="600" text-anchor="middle" fill="#9f1239">Environment egress control (optional)</text>
+  <text transform="translate(1250,350) rotate(-90)" font-size="11" text-anchor="middle" fill="#9f1239">allow list, key stand-in replacement</text>
+  <path d="M1120,230 H1185" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1152" y="222" font-size="12" text-anchor="middle" fill="#64748b">3</text>
+
+  <!-- upstreams -->
+  <rect x="1330" y="110" width="230" height="90" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="1445" y="148" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Local model service</text>
+  <text x="1445" y="170" font-size="12" text-anchor="middle" fill="#64748b">chat + KaLM, usually no key</text>
+  <rect x="1330" y="280" width="230" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1445" y="318" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Cloud model service</text>
+  <text x="1445" y="340" font-size="12" text-anchor="middle" fill="#64748b">needs an upstream key</text>
+  <path d="M1265,155 H1330" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M1265,325 H1330" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- web search -->
+  <path d="M1120,545 H1185" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1152" y="537" font-size="12" text-anchor="middle" fill="#64748b">4</text>
+  <rect x="1330" y="500" width="230" height="90" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="1445" y="538" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">Web search services</text>
+  <text x="1445" y="560" font-size="12" text-anchor="middle" fill="#64748b">Tavily, Exa (sc_search_web), web pages</text>
+  <path d="M1265,545 H1330" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- notes box -->
+  <rect x="1300" y="640" width="260" height="340" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1316" y="668" font-size="14" font-weight="700" fill="#0f172a">Request paths</text>
+  <g font-size="12.5" fill="#334155">
+    <text x="1316" y="694">1 Business: Gateway to Runtime,</text>
+    <text x="1330" y="712">then Adapter to OpenCode</text>
+    <text x="1316" y="738">2 Model call: OpenCode to this</text>
+    <text x="1330" y="756">instance's LRM over loopback</text>
+    <text x="1316" y="782">3 Upstream: LRM to local or cloud</text>
+    <text x="1330" y="800">model service</text>
+    <text x="1316" y="826">4 Web search: OpenCode tool calls</text>
+    <text x="1330" y="844">go out directly, not through LRM</text>
+  </g>
+  <text x="1316" y="876" font-size="14" font-weight="700" fill="#0f172a">Upstream keys</text>
+  <g font-size="12.5" fill="#334155">
+    <text x="1316" y="898">set through the Runtime API</text>
+    <text x="1330" y="916">(encrypted by LRM), or</text>
+    <text x="1316" y="938">held by the environment, with</text>
+    <text x="1330" y="956">stand-ins in LRM env variables</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#334155">
+    <rect x="40" y="1000" width="22" height="14" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><text x="70" y="1012">Instance process</text>
+    <rect x="200" y="1000" width="22" height="14" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="230" y="1012">Persistent volume</text>
+    <rect x="370" y="1000" width="22" height="14" rx="3" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/><text x="400" y="1012">Security / environment</text>
+    <rect x="570" y="1000" width="22" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="600" y="1012">External system</text>
+    <rect x="730" y="1000" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="760" y="1012">Cloud</text>
+  </g>
+</svg>

@@ -1,0 +1,439 @@
+{
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Image"
+        },
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Card"
+        },
+        {
+          "$ref": "#/components/Carousel"
+        },
+        {
+          "$ref": "#/components/Form"
+        }
+      ]
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  },
+  "$id": "urn:superclaw:a2ui:catalog:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalogId": "urn:superclaw:a2ui:catalog:v1",
+  "components": {
+    "Card": {
+      "properties": {
+        "child": {
+          "allOf": [
+            {
+              "$ref": "common_types.json#/$defs/ComponentId"
+            },
+            {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            }
+          ]
+        },
+        "component": {
+          "const": "Card",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "child"
+      ],
+      "type": "object"
+    },
+    "Carousel": {
+      "properties": {
+        "children": {
+          "allOf": [
+            {
+              "$ref": "common_types.json#/$defs/ChildList"
+            },
+            {
+              "items": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "component": {
+          "const": "Carousel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ],
+      "type": "object"
+    },
+    "Column": {
+      "properties": {
+        "children": {
+          "allOf": [
+            {
+              "$ref": "common_types.json#/$defs/ChildList"
+            },
+            {
+              "items": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "component": {
+          "const": "Column",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ],
+      "type": "object"
+    },
+    "Form": {
+      "properties": {
+        "actions": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "items": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                      "type": "string"
+                    },
+                    "maxItems": 0,
+                    "type": "array"
+                  },
+                  "id": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  },
+                  "mode": {
+                    "const": "local",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "mode",
+                  "fields"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "items": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                      "type": "string"
+                    },
+                    "maxItems": 16,
+                    "type": "array"
+                  },
+                  "id": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  },
+                  "mode": {
+                    "const": "new_turn",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "mode",
+                  "fields"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        },
+        "component": {
+          "const": "Form",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "readonly",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "pattern": "^[\\s\\S]{0,4000}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "kind",
+                  "value"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "text",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "pattern": "^[\\s\\S]{0,4000}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "kind",
+                  "value"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "select",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  },
+                  "options": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "pattern": "^[\\s\\S]{1,120}$",
+                          "type": "string"
+                        },
+                        "value": {
+                          "pattern": "^[\\s\\S]{1,120}$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 32,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "value": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "kind",
+                  "value",
+                  "options"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "pattern": "^[\\s\\S]{1,120}$",
+                          "type": "string"
+                        },
+                        "label": {
+                          "pattern": "^[\\s\\S]{1,120}$",
+                          "type": "string"
+                        },
+                        "preview": {
+                          "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 20,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "key": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "imageSelection",
+                    "type": "string"
+                  },
+                  "label": {
+                    "pattern": "^[\\s\\S]{1,120}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "kind",
+                  "items"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "component",
+        "fields",
+        "actions"
+      ],
+      "type": "object"
+    },
+    "Image": {
+      "properties": {
+        "component": {
+          "const": "Image",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "fit": {
+          "enum": [
+            "contain",
+            "cover",
+            "fill",
+            "none",
+            "scaleDown"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "Opaque image reference. Clients validate and resolve it before rendering.",
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "icon",
+            "avatar",
+            "smallFeature",
+            "mediumFeature",
+            "largeFeature",
+            "header"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "url"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "properties": {
+        "component": {
+          "const": "Text",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "caption",
+            "body"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Literal-only components for immutable cards, image carousels, and form snapshots.",
+  "functions": {},
+  "protocolVersion": "1.0",
+  "title": "SuperClaw A2UI display catalog"
+}

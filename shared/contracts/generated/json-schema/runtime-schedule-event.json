@@ -1,0 +1,39 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-schedule-event",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "point",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "duration_minutes": {
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "event",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "duration_minutes"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeScheduleEvent"
+}

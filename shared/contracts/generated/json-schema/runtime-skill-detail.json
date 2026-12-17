@@ -1,0 +1,44 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-skill-detail",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "size"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+    },
+    "skill_md": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "files",
+    "skill_md"
+  ],
+  "title": "RuntimeSkillDetail",
+  "type": "object"
+}

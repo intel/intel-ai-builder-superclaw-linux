@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "local": {
+    "base_url": "http://local.example.com/v1",
+    "models": {
+      "Qwen3-Coder-Next": {
+        "kind": "chat",
+        "context": 262144,
+        "tokenizer": "Qwen/Qwen3-Coder-Next"
+      },
+      "qwen3.6-35b-a3b-awq": {
+        "kind": "chat",
+        "context": 262144,
+        "tokenizer": "Qwen/Qwen3.6-35B-A3B"
+      }
+    }
+  },
+  "cloud_providers": [
+    {
+      "provider_id": "minimax",
+      "type": "openai_compatible",
+      "base_url": "https://api.minimaxi.com/v1",
+      "display_name": "MiniMax",
+      "models": {},
+      "default_chat_model": {
+        "context": 196608,
+        "tokenizer": "unknown"
+      }
+    }
+  ]
+}

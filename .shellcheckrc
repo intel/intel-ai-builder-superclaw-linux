@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+# `VAR=` for an empty value is the repository's idiom for colour and optional variables.
+disable=SC1007

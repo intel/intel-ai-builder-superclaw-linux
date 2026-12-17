@@ -1,0 +1,234 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-turn-finished-event",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "final_message_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "turn": {
+      "additionalProperties": false,
+      "properties": {
+        "attachments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 4096,
+                "pattern": "^(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+)(?:\\/(?:[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.[^/\\\\\\x00-\\x1f\\x7f.][^/\\\\\\x00-\\x1f\\x7f]*|\\.\\.[^/\\\\\\x00-\\x1f\\x7f]+))*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "description": "Turn failure handling groups (not exact equivalence or blanket retry rules): context: context_exceeded, context_length_exceeded, context_compaction_exhausted (reduce context, start a new thread or select a larger window); configuration/routing: model_unavailable, model_not_configured, auto_route_not_configured, provider_not_configured, credentials_unavailable, context_window_unknown, auto_route_unavailable, auto_route_failed (refresh settings and repair the specific dependency); upstream: upstream_auth, upstream_rate_limited, upstream_model_unavailable, upstream_timeout, upstream_rejected, upstream_unavailable, upstream_invalid_response (fix credentials/model/request errors; retry transient failures deliberately, considering partial side effects); local model capacity: local_model_busy (no free slot on the local model service within the total queue wait, including the agent's retries; the request was not sent, retry later); LRM service/request: storage_unavailable, service_stopping, invalid_request, internal_error. On a Turn, invalid_request means LRM rejected the agent's inference request, not Runtime's POST /turns; internal_error belongs to LRM, internal to Runtime. schedule_time_invalid: a submitted schedule time exceeded a schedule limit and the turn stopped; earlier operations in the turn remain effective (do not replay automatically; check the schedule list before asking again). Only the explicit LRM data-plane subset is included. Branch on code, never message.",
+                  "enum": [
+                    "context_exceeded",
+                    "generation_budget_exceeded",
+                    "model_unavailable",
+                    "agent_unavailable",
+                    "interrupted",
+                    "execution_failed",
+                    "timeout",
+                    "memory_unavailable",
+                    "schedule_time_invalid",
+                    "internal",
+                    "invalid_request",
+                    "storage_unavailable",
+                    "service_stopping",
+                    "internal_error",
+                    "credentials_unavailable",
+                    "upstream_auth",
+                    "upstream_rate_limited",
+                    "upstream_model_unavailable",
+                    "upstream_timeout",
+                    "upstream_rejected",
+                    "upstream_unavailable",
+                    "upstream_invalid_response",
+                    "local_model_busy",
+                    "model_not_configured",
+                    "auto_route_not_configured",
+                    "provider_not_configured",
+                    "context_window_unknown",
+                    "auto_route_unavailable",
+                    "auto_route_failed",
+                    "context_length_exceeded",
+                    "context_compaction_exhausted"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "provider_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "interrupted_unconfirmed"
+          ],
+          "type": "string"
+        },
+        "thread_id": {
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cache_read": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "cache_write": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "input": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "output": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reasoning": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "input",
+                "output",
+                "reasoning",
+                "cache_read",
+                "cache_write",
+                "complete"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "thread_id",
+        "status",
+        "created_at",
+        "finished_at",
+        "error",
+        "model",
+        "tokens",
+        "attachments"
+      ],
+      "type": "object"
+    },
+    "type": {
+      "const": "turn.finished",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "turn",
+    "final_message_id"
+  ],
+  "title": "RuntimeTurnFinishedEvent",
+  "type": "object"
+}

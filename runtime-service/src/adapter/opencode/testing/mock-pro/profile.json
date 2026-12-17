@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "profile": "pro",
+  "display_name": "Mock Pro",
+  "description": "Test-only representative pro; no production business plugins",
+  "required_sidecars": [],
+  "feature_flags": {
+    "intent_classifier": false,
+    "local_tts": false,
+    "local_vision": false,
+    "hybrid_coding_agent": false,
+    "hybrid_deep_research_agent": false,
+    "email_agent": false,
+    "skills_ui": true,
+    "agent_authoring": true
+  }
+}

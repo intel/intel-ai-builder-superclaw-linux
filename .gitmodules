@@ -1,0 +1,3 @@
+[submodule "agent-assets/opencode"]
+	path = agent-assets/opencode
+	url = https://github.com/anomalyco/opencode.git

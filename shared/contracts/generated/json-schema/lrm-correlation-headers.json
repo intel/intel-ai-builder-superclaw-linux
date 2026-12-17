@@ -1,0 +1,24 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-correlation-headers",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {},
+  "properties": {
+    "superclaw-agent": {
+      "type": "string"
+    },
+    "superclaw-session": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$",
+      "type": "string"
+    },
+    "x-opencode-message-id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$",
+      "type": "string"
+    },
+    "x-opencode-turn-id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$",
+      "type": "string"
+    }
+  },
+  "title": "LrmCorrelationHeaders",
+  "type": "object"
+}

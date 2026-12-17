@@ -1,0 +1,27 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-local-update",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "api_key": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "^[\\x21-\\x7e]+$",
+      "type": "string"
+    },
+    "base_url": {
+      "pattern": "^https?:\\/\\/[^\\s]+$",
+      "type": "string"
+    },
+    "default_context": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "base_url"
+  ],
+  "title": "LrmInstanceLocalUpdate",
+  "type": "object"
+}

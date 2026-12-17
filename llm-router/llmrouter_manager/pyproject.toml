@@ -1,0 +1,61 @@
+[project]
+name = "llmrouter-manager"
+version = "0.1.0"
+description = "SuperClaw model router: the per-instance single-user LRM."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "SuperClaw" }]
+
+dependencies = [
+    # Single-user API credentials are encrypted at rest; the deployment supplies the master key separately.
+    "cryptography>=46.0.5",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "httpx>=0.27",
+    # Latent-factor inference and PCA artefact loading.
+    "numpy>=1.21",
+    "scipy>=1.10",
+    # Pinned to what the v1.3.0 GA app ships (1.9.0): the latency router's PCA pickle
+    # loads under it, and a routing change must never come from a resolver bump.
+    "scikit-learn==1.9.0",
+    "loguru>=0.6",
+    "tiktoken>=0.4",
+    # upstreams/litellm_wire.py maps LiteLLM's OpenAI client errors.
+    "openai>=2.0",
+    # Rust-backed tokenizer for the context-cap token counter. We load the
+    # vendored `data/tokenizer.json` (Qwen family, byte-exact against the local
+    # pool) so the cap guard doesn't drift from what the serving model sees.
+    "tokenizers>=0.15",
+    "superclaw-contracts",
+    # Translates the openai_responses and bedrock_converse upstream protocols (upstreams/litellm_wire.py). Pinned
+    # exactly: LRM relies on its request shapes and patches one transform; upgrade only with tests/test_wires.py
+    # and a real-endpoint check. mcp is needed by LiteLLM's tool-call translation but not declared by it.
+    "litellm==1.108.3",
+    "mcp==2.3.0",
+]
+
+[project.scripts]
+llmrouter-manager-instance = "llmrouter_manager.__main__:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llmrouter_manager"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "respx>=0.23.1",
+]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"

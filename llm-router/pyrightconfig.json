@@ -1,0 +1,8 @@
+{
+  "include": ["llmrouter_manager/src"],
+  "exclude": ["**/routing/auto_router/**"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  "venvPath": ".",
+  "venv": ".venv"
+}

@@ -1,0 +1,7 @@
+# Preserve committed bytes when cloning the verified source tree.
+* -text
+llm-router/llmrouter_manager/src/llmrouter_manager/data/latent_factor_artefacts.pkl -filter -text
+llm-router/llmrouter_manager/src/llmrouter_manager/data/pca_model.pkl -filter -text
+llm-router/llmrouter_manager/src/llmrouter_manager/data/router_model_map.json -filter -text
+llm-router/llmrouter_manager/src/llmrouter_manager/data/tokenizer.json -filter -text
+llm-router/llmrouter_manager/src/llmrouter_manager/routing/auto_router/latentfactorrouter/pool_metadata.json -filter -text

@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "LrmInstanceCatalogProviderUpdate": {
+      "additionalProperties": false,
+      "id": "LrmInstanceCatalogProviderUpdate",
+      "properties": {
+        "api_key": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "^[\\x21-\\x7e]+$",
+          "type": "string"
+        },
+        "default_context": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "display_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LrmInstanceCustomProviderUpdate": {
+      "additionalProperties": false,
+      "id": "LrmInstanceCustomProviderUpdate",
+      "properties": {
+        "api_key": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "^[\\x21-\\x7e]+$",
+          "type": "string"
+        },
+        "base_url": {
+          "pattern": "^https?:\\/\\/[^\\s]+$",
+          "type": "string"
+        },
+        "default_context": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "display_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "openai_compatible",
+            "openai_chat",
+            "openai_responses",
+            "bedrock_converse"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_url"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:superclaw:contracts:lrm-instance-cloud-provider-update",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/LrmInstanceCatalogProviderUpdate"
+    },
+    {
+      "$ref": "#/$defs/LrmInstanceCustomProviderUpdate"
+    }
+  ],
+  "title": "LrmInstanceCloudProviderUpdate"
+}

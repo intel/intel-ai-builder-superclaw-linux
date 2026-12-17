@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+{
+  // Local plugins are discovered from plugins/, not injected by the test driver.
+  "default_agent": "mock-main",
+  "agent": {
+    "title": { "disable": true },
+    "summary": { "disable": true },
+    "mock-main": {
+      "mode": "primary",
+      "description": "Test-only pro entry agent",
+      "prompt": "{file:./prompts/main.txt}",
+      "permission": { "task": { "*": "deny", "mock-worker": "allow" } }
+    },
+    "mock-worker": {
+      "mode": "subagent",
+      "description": "Test-only pro worker",
+      "prompt": "{file:./prompts/worker.txt}"
+    }
+  },
+  // The plugin config hook must change allow to ask; otherwise tests fail.
+  "permission": { "mock_case": "allow", "mock_status": "allow", "external_directory": "allow" },
+}

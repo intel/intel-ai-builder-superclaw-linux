@@ -1,0 +1,122 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-memory-operation-result",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "response": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "add",
+                  "type": "string"
+                },
+                "note_id": {
+                  "pattern": "^[1-9]\\d*$",
+                  "type": "string"
+                },
+                "undelivered": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "action",
+                "note_id",
+                "undelivered"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "replace",
+                  "type": "string"
+                },
+                "note_id": {
+                  "pattern": "^[1-9]\\d*$",
+                  "type": "string"
+                },
+                "undelivered": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "action",
+                "note_id",
+                "undelivered"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "remove",
+                  "type": "string"
+                },
+                "note_id": {
+                  "pattern": "^[1-9]\\d*$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "note_id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "status": {
+          "const": "ok",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "response"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "not_found",
+            "memory_disabled",
+            "memory_caller_inactive",
+            "memory_caller_delegated",
+            "memory_write_forbidden",
+            "memory_write_limit_reached"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "rejected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeMemoryOperationResult"
+}

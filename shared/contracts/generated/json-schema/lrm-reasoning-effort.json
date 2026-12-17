@@ -1,0 +1,13 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-reasoning-effort",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "model_default",
+    "off",
+    "low",
+    "medium",
+    "high"
+  ],
+  "title": "LrmReasoningEffort",
+  "type": "string"
+}

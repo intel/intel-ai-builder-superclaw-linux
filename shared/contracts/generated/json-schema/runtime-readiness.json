@@ -1,0 +1,211 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-readiness",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "boot_id": {
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+      "type": "string"
+    },
+    "ready": {
+      "type": "boolean"
+    },
+    "stages": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget_ms": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "elapsed_ms": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outcome": {
+                "const": "pending",
+                "type": "string"
+              },
+              "stage": {
+                "enum": [
+                  "lrm",
+                  "model_settings",
+                  "agent"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "stage",
+              "elapsed_ms",
+              "budget_ms",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget_ms": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "elapsed_ms": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outcome": {
+                "const": "overdue",
+                "type": "string"
+              },
+              "stage": {
+                "enum": [
+                  "lrm",
+                  "model_settings",
+                  "agent"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "stage",
+              "elapsed_ms",
+              "budget_ms",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget_ms": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "elapsed_ms": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outcome": {
+                "const": "ok",
+                "type": "string"
+              },
+              "stage": {
+                "enum": [
+                  "lrm",
+                  "model_settings",
+                  "agent"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "stage",
+              "elapsed_ms",
+              "budget_ms",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget_ms": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "elapsed_ms": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outcome": {
+                "const": "slow",
+                "type": "string"
+              },
+              "stage": {
+                "enum": [
+                  "lrm",
+                  "model_settings",
+                  "agent"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "stage",
+              "elapsed_ms",
+              "budget_ms",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget_ms": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "elapsed_ms": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outcome": {
+                "const": "failed",
+                "type": "string"
+              },
+              "reason": {
+                "enum": [
+                  "lrm_exited",
+                  "lrm_timeout",
+                  "model_settings_unavailable",
+                  "agent_exited",
+                  "agent_timeout",
+                  "startup_failed"
+                ],
+                "type": "string"
+              },
+              "stage": {
+                "enum": [
+                  "lrm",
+                  "model_settings",
+                  "agent"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "stage",
+              "elapsed_ms",
+              "budget_ms",
+              "outcome",
+              "reason"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ready",
+    "boot_id",
+    "stages"
+  ],
+  "title": "RuntimeReadiness",
+  "type": "object"
+}

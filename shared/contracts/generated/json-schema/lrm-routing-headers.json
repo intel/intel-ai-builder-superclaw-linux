@@ -1,0 +1,29 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-routing-headers",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {},
+  "properties": {
+    "x-lrm-config-revision": {
+      "pattern": "^(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "x-lrm-physical-model": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "x-lrm-routed-alias": {
+      "enum": [
+        "local-model",
+        "cloud-model"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "x-lrm-routed-alias",
+    "x-lrm-physical-model",
+    "x-lrm-config-revision"
+  ],
+  "title": "LrmRoutingHeaders",
+  "type": "object"
+}

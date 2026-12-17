@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Placeholder and test-fixture credentials"
+regexes = [
+  '''^demo-only-token$''',      # the debug UI's documented demo token
+  '''^bedrock-api-key-\d+$''',  # LRM wire-test keys
+]

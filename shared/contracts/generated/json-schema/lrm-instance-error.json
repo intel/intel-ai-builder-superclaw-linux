@@ -1,0 +1,62 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-error",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "storage_unavailable",
+            "service_stopping",
+            "internal_error",
+            "upstream_not_found",
+            "upstream_managed_by_deployment",
+            "catalog_provider_reserved",
+            "key_managed_by_deployment",
+            "credentials_unavailable",
+            "api_key_required",
+            "upstream_probe_failed",
+            "upstream_auth",
+            "upstream_rate_limited",
+            "upstream_model_unavailable",
+            "upstream_timeout",
+            "upstream_rejected",
+            "upstream_unavailable",
+            "upstream_invalid_response",
+            "local_model_busy",
+            "model_not_configured",
+            "auto_route_not_configured",
+            "provider_not_configured",
+            "context_window_unknown",
+            "context_window_required",
+            "model_not_selectable",
+            "model_probe_failed",
+            "model_probe_timeout",
+            "reasoning_effort_unsupported",
+            "auto_route_unavailable",
+            "auto_route_failed",
+            "context_length_exceeded",
+            "context_compaction_exhausted"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "LrmInstanceError",
+  "type": "object"
+}

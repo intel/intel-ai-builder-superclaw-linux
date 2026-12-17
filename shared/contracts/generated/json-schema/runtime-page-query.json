@@ -1,0 +1,22 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-page-query",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cursor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "limit": {
+      "default": 20,
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "limit"
+  ],
+  "title": "RuntimePageQuery",
+  "type": "object"
+}

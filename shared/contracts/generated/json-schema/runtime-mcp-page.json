@@ -1,0 +1,100 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-mcp-page",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "diagnostics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "unsupported_name",
+              "unsupported_entry",
+              "unsupported_configuration",
+              "unreadable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "null"
+            },
+            "propertyNames": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]+$",
+            "type": "string"
+          },
+          "oauth": {
+            "const": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "type": {
+            "const": "remote",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 4096,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "url",
+          "headers"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "next_cursor": {
+      "type": "null"
+    },
+    "type": {
+      "const": "remote",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "items",
+    "diagnostics",
+    "next_cursor"
+  ],
+  "title": "RuntimeMcpPage",
+  "type": "object"
+}

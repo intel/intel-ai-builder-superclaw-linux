@@ -1,0 +1,10 @@
+{
+  "name": "opencode-defaults",
+  "version": "2.1.0",
+  "private": true,
+  "dependencies": {
+    "@opencode-ai/plugin": "1.18.25",
+    "@silvia-odwyer/photon-node": "0.3.4",
+    "ignore": "7.0.17"
+  }
+}

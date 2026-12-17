@@ -1,0 +1,51 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-history-cursor-problem",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "detail": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "expired_groups": {
+      "description": "Only on turn replay_unavailable when the default window is available: optional groups whose replay expired. Retry with these groups removed; restore durable references from history.",
+      "items": {
+        "enum": [
+          "reasoning",
+          "activity",
+          "artifacts",
+          "citations",
+          "sources"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "request_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "const": 410,
+      "type": "number"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "type": {
+      "const": "urn:superclaw:history_cursor_unavailable",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "detail",
+    "request_id"
+  ],
+  "title": "RuntimeHistoryCursorProblem",
+  "type": "object"
+}

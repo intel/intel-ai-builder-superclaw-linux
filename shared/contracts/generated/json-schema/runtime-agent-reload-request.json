@@ -1,0 +1,16 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-agent-reload-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "enum": [
+        "immediate",
+        "when_idle"
+      ],
+      "type": "string"
+    }
+  },
+  "title": "RuntimeAgentReloadRequest",
+  "type": "object"
+}

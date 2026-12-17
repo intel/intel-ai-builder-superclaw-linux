@@ -1,0 +1,256 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-model-settings-update",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "provider_id": {
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routing_balance": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "local"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "provider_id": {
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routing_balance": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "cloud"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "provider_id": {
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider_id",
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "model_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reasoning_effort": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "model_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routing_balance": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "routing_balance"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "LrmInstanceModelSettingsUpdate"
+}

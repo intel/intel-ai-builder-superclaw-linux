@@ -1,0 +1,25 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "review_selection",
+      "catalogId": "urn:superclaw:a2ui:catalog:v1",
+      "components": [
+        {
+          "id": "root",
+          "component": "Form",
+          "fields": [
+            { "key": "collection", "label": "Collection", "kind": "readonly", "value": "Sample gallery" },
+            { "key": "title", "label": "Title", "kind": "text", "value": "Highlights" },
+            { "key": "layout", "label": "Layout", "kind": "select", "value": "grid", "options": [{ "label": "Grid", "value": "grid" }, { "label": "List", "value": "list" }] },
+            { "key": "images", "label": "Images", "kind": "imageSelection", "items": [{ "id": "sample-1", "label": "Mountains" }, { "id": "sample-2", "label": "Lake", "preview": "workspace:media/lake.png" }] }
+          ],
+          "actions": [
+            { "id": "apply", "label": "Apply selection", "mode": "new_turn", "fields": ["title", "layout", "images"] },
+            { "id": "cancel", "label": "Cancel", "mode": "local", "fields": [] }
+          ]
+        }
+      ]
+    }
+  }
+]

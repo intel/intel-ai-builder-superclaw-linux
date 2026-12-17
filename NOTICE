@@ -1,0 +1,51 @@
+SuperClaw
+Copyright (c) 2026 Intel Corporation
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Third-party material retains its own license and notices.
+THIRD_PARTY_LICENSES.md lists the third-party material in this source and the
+dependencies resolved from its lockfiles.
+
+SUPERCLAW ROUTING MODEL ASSETS
+-----------------------------
+The SuperClaw development team created the latent-factor routing and PCA
+assets bundled in this snapshot. The following files are authorized for
+public redistribution with the source snapshot:
+
+  llm-router/llmrouter_manager/src/llmrouter_manager/data/latent_factor_artefacts.pkl
+  llm-router/llmrouter_manager/src/llmrouter_manager/data/pca_model.pkl
+
+Both files are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+ADDITIONAL ATTRIBUTIONS
+-----------------------
+OpenCode
+  The agent is built from OpenCode <https://github.com/anomalyco/opencode>,
+  Copyright (c) 2025 opencode, licensed under the MIT License; the full text is
+  in THIRD_PARTY_LICENSES.md. The pinned OpenCode source and the SuperClaw
+  patch to it are identified in agent-assets/opencode-source.json. The
+  SuperClaw-authored changes in agent-assets/opencode-patches/superclaw.patch
+  are licensed under the Apache License, Version 2.0; OpenCode material in the
+  patch context remains under the MIT License.
+
+A2UI validation schemas
+  shared/contracts/vendor/a2ui/v1_0/ holds the A2UI v1.0 validation schemas,
+  copied unmodified from @a2ui/web_core 0.15.0
+  <https://github.com/a2ui-project/a2ui>. Copyright Google LLC. Licensed under
+  the Apache License, Version 2.0.
+
+Qwen tokenizer
+  llm-router/llmrouter_manager/src/llmrouter_manager/data/tokenizer.json is the
+  Qwen3.6-35B-A3B tokenizer <https://huggingface.co/Qwen/Qwen3.6-35B-A3B>,
+  used unmodified. Copyright 2026 Alibaba Cloud. Licensed under the Apache
+  License, Version 2.0. This attribution covers the tokenizer file, not the
+  model weights.
+
+TRADEMARKS
+----------
+SuperClaw is an Intel project. It is not affiliated with, endorsed by or
+sponsored by the OpenCode project, Google or Alibaba Cloud. Names inherited
+from OpenCode, including the opencode command and the @opencode-ai packages,
+do not indicate any affiliation. Product names are trademarks of their
+respective owners. The licenses in this distribution grant no trademark
+rights.

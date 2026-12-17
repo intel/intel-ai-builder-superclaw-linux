@@ -1,0 +1,96 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "experimental": {
+    "omit_model_identity": true,
+    "subagent_depth": 5
+  },
+  "agent": {
+    "build": {
+      "disable": true
+    },
+    "superclaw-default": {
+      "mode": "primary",
+      "permission": {
+        "*": "allow",
+        "bash": {
+          "*": "allow",
+          "* rm *": "ask",
+          "* rmdir *": "ask",
+          "* shred *": "ask",
+          "* truncate *": "ask",
+          "* unlink *": "ask",
+          "rm *": "ask",
+          "rmdir *": "ask",
+          "shred *": "ask",
+          "truncate *": "ask",
+          "unlink *": "ask",
+          "*/rm *": "ask",
+          "*/rmdir *": "ask",
+          "*/shred *": "ask",
+          "*/truncate *": "ask",
+          "*/unlink *": "ask"
+        },
+        "convert_pdf_to_docx": "allow",
+        "doom_loop": "deny",
+        "edit": "allow",
+        "execute": "deny",
+        "external_directory": {
+          "*": "ask",
+          "/tmp/*": "allow"
+        },
+        "get_mcp_status": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "lsp": "deny",
+        "query_table": "allow",
+        "read_csv_xlsx": "allow",
+        "read_docx": "allow",
+        "read_pptx": "allow",
+        "parse_pdf": "allow",
+        "plan_enter": "deny",
+        "plan_exit": "deny",
+        "question": "allow",
+        "read": "allow",
+        "sc_memory": "allow",
+        "sc_schedule": "allow",
+        "sc_ui_card": "allow",
+        "sc_ui_carousel": "allow",
+        "sc_search_web": "allow",
+        "skill": {
+          "*": "allow",
+          "customize-opencode": "deny",
+          "llmrouter-bench": "deny"
+        },
+        "task": "deny",
+        "todowrite": "allow",
+        "webfetch": "deny",
+        "websearch": "deny"
+      },
+      "prompt": "{file:./prompts/superclaw.txt}",
+      "steps": 100
+    }
+  },
+  "default_agent": "superclaw-default",
+  "provider": {
+    "llmrouter": {
+      "models": {
+        "auto": {
+          "name": "Auto Route"
+        },
+        "cloud-model": {
+          "name": "Cloud (router-bypass)"
+        },
+        "local-model": {
+          "name": "Local (router-bypass)"
+        }
+      },
+      "name": "LLM Router",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "{env:LRM_API_KEY}",
+        "baseURL": "{env:LRM_API_BASE_URL}/v1",
+        "timeout": 600000
+      }
+    }
+  }
+}

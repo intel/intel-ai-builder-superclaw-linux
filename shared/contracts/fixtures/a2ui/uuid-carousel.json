@@ -1,0 +1,15 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "carousel-assets",
+      "catalogId": "urn:superclaw:a2ui:catalog:v1",
+      "components": [
+        { "id": "root", "component": "Carousel", "children": ["asset", "remote", "workspace"] },
+        { "id": "asset", "component": "Image", "url": "12345678-1234-4234-8234-123456789abc" },
+        { "id": "remote", "component": "Image", "url": "https://example.com/photo.jpg" },
+        { "id": "workspace", "component": "Image", "url": "workspace:images/photo.png" }
+      ]
+    }
+  }
+]

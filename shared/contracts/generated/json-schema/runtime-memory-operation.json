@@ -1,0 +1,64 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-memory-operation",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "add",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "text"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "replace",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[1-9]\\d*$",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "note_id",
+        "text"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "remove",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[1-9]\\d*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "note_id"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeMemoryOperation"
+}

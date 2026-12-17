@@ -1,0 +1,218 @@
+{
+  "$id": "urn:superclaw:contracts:lrm-instance-internal-model-info",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "alias": {
+            "enum": [
+              "local-model",
+              "cloud-model",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "model_id": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "upstream_id": {
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "upstream_id",
+                  "model_id"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasoning_effort": {
+            "anyOf": [
+              {
+                "enum": [
+                  "model_default",
+                  "off",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasoning_efforts": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "model_default",
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "model_not_configured",
+              "auto_route_not_configured",
+              "upstream_not_configured",
+              "context_window_unknown"
+            ],
+            "type": "string"
+          },
+          "vision": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "context": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "max_output": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "model_id": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "output_reserve": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "safety": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "source": {
+                    "enum": [
+                      "deployment",
+                      "user"
+                    ],
+                    "type": "string"
+                  },
+                  "tokenizer": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "pattern": "^\\S+$",
+                    "type": "string"
+                  },
+                  "upstream_id": {
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                    "type": "string"
+                  },
+                  "usable": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "upstream_id",
+                  "model_id",
+                  "tokenizer",
+                  "context",
+                  "output_reserve",
+                  "safety",
+                  "usable",
+                  "max_output",
+                  "source"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "alias",
+          "status",
+          "model",
+          "window",
+          "vision",
+          "reasoning_effort",
+          "reasoning_efforts"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "contract_version": {
+      "const": 1,
+      "type": "number"
+    },
+    "effective_revision": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "pending": {
+      "type": "boolean"
+    },
+    "saved_revision": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "contract_version",
+    "saved_revision",
+    "effective_revision",
+    "pending",
+    "aliases"
+  ],
+  "title": "LrmInstanceInternalModelInfo",
+  "type": "object"
+}

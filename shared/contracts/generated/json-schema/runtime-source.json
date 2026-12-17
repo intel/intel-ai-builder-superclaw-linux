@@ -1,0 +1,29 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-source",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "anyOf": [
+        {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "url": {
+      "maxLength": 2048,
+      "pattern": "^https?:\\/\\/\\S+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "url",
+    "title"
+  ],
+  "title": "RuntimeSource",
+  "type": "object"
+}

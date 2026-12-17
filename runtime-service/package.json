@@ -1,0 +1,23 @@
+{
+  "name": "@superclaw/runtime-service",
+  "version": "2.1.0",
+  "description": "superclaw-runtime-service: the entry process and supervision of one SuperClaw instance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test ./src",
+    "test:adapter": "bun test ./src/adapter",
+    "test:adapter:pin": "bun test ./src/adapter/opencode/real-opencode.test.ts ./src/adapter/opencode/lrm-timeout.test.ts ./src/adapter/opencode/real-pro.test.ts ./src/adapter/opencode/real-profile.test.ts ./src/adapter/opencode/real-schedule.test.ts ./src/adapter/opencode/real-ui.test.ts ./src/adapter/opencode/real-memory.test.ts --timeout 60000",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@superclaw/contracts": "workspace:*",
+    "croner": "^9.1.0",
+    "jsonc-parser": "3.3.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "^5.6.3"
+  }
+}

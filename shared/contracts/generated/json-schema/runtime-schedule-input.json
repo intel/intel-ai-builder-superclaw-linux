@@ -1,0 +1,82 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-schedule-input",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,9})?)?(?:Z|[+-]\\d{2}:\\d{2})?$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "at",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "at"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "in_minutes": {
+          "maximum": 527040,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "at",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "in_minutes"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "every",
+          "type": "string"
+        },
+        "minutes": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "minutes"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "expr": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "cron",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "expr"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeScheduleInput"
+}

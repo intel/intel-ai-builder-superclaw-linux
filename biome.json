@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "runtime-service/src/**",
+      "shared/contracts/src/**",
+      "shared/contracts/scripts/**",
+      "agent-assets/agent-config/**/*.ts",
+      "agent-assets/tests/**/*.ts",
+      "examples/runtime-demo/**/*.ts",
+      "!**/node_modules"
+    ]
+  },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": { "noUnusedVariables": "error", "noUnusedImports": "error" },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "error",
+        "noDebugger": "error",
+        "noDoubleEquals": "error",
+        "noVar": "error"
+      },
+      "style": { "noNonNullAssertion": "warn", "useConst": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.test.ts", "**/testing/**", "**/fixtures/**", "examples/**", "shared/contracts/scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noConsole": "off" },
+          "style": { "noNonNullAssertion": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["agent-assets/**"],
+      "linter": { "rules": { "suspicious": { "noExplicitAny": "warn" } } }
+    }
+  ]
+}

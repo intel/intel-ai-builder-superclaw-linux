@@ -1,0 +1,16 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-thread-update-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "title": "RuntimeThreadUpdateRequest",
+  "type": "object"
+}

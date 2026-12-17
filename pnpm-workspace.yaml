@@ -1,0 +1,9 @@
+packages:
+  - shared/contracts
+  - runtime-service
+
+# Bun's fetch declarations import Undici directly; do not rely on a transitive hoist.
+packageExtensions:
+  bun-types@1.3.14:
+    dependencies:
+      undici-types: 6.21.0

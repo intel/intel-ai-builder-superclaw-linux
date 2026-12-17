@@ -1,0 +1,43 @@
+{
+  "$id": "urn:superclaw:contracts:runtime-question-reply-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answers": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "reply": {
+          "const": "answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reply",
+        "answers"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "reply": {
+          "const": "reject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reply"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "RuntimeQuestionReplyRequest"
+}
